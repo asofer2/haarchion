@@ -1,0 +1,104 @@
+[
+  {
+    "id": "aladdin-he",
+    "title": "אלאדין",
+    "originalTitle": "Aladdin",
+    "year": 1993,
+    "matchYears": [1992, 1993],
+    "kind": "film_dubbed_foreign",
+    "summary": "אלאדין מוצא את הג'יני ומשתמש בכוחותיו כדי לזכות בליבה של הנסיכה יסמין",
+    "runtimeMinutes": 90,
+    "genres": ["אנימציה", "ילדים", "מדובב - זר", "מוזיקלי", "פנטזיה", "קומדיה", "רומנטיקה"],
+    "ishimNotes": [
+      { "heading": "כללי", "items": ["לתשומת לבך: קיים עוד אלאדין"] },
+      {
+        "heading": "מאחורי הקלעים",
+        "items": [
+          "דמות הקוף של אלאדין, משמיעה קולות חריקות. ולכן נשאר בכל הגרסאות שהופצו ברחבי העולם קולו המקורי של המדבב פרנק וולקר"
+        ]
+      }
+    ],
+    "entryAuthors": ["ברק חננאל"],
+    "sourceUrl": "https://web.archive.org/web/20210723213713/https://www.ishim.co.il/m.php?s=%D7%90%D7%9C%D7%90%D7%93%D7%99%D7%9F%23%D7%A1%D7%A8%D7%98",
+    "credits": [
+      { "personName": "שפרירה זכאי", "role": "dub_director", "heading": "בימוי דיבוב" },
+      { "personName": "שפרירה זכאי", "role": "producer", "heading": "הפקת דיבוב" },
+      { "personName": "אלון אופיר", "role": "dubber", "heading": "מדבבים", "character": "אלאדין" },
+      { "personName": "רמה מסינגר", "role": "dubber", "heading": "מדבבים", "character": "הנסיכה יסמין" },
+      { "personName": "טוביה צפיר", "role": "dubber", "heading": "מדבבים", "character": "הג'יני" },
+      { "personName": "אברהם מור", "role": "dubber", "heading": "מדבבים", "character": "הסולטאן" },
+      { "personName": "אלי גורנשטיין", "role": "dubber", "heading": "מדבבים", "character": "ג'אפר" },
+      { "personName": "אוהד שחר", "role": "dubber", "heading": "מדבבים", "character": "יאגו" },
+      { "personName": "שמעון כהן", "role": "dubber", "heading": "מדבבים", "character": "ראזול / מערת הקסמים" },
+      { "personName": "יהויכין פרידלנדר", "role": "dubber", "heading": "מדבבים", "character": "גאזים / הנסיך אחמד" },
+      { "personName": "יעקב בוך", "role": "dubber", "heading": "מדבבים", "character": "מוכר הפירות" },
+      { "personName": "ששי קשת", "role": "dubber", "heading": "מדבבים", "character": "הרוכל" },
+      { "personName": "גיל זמק", "role": "dubber", "heading": "מדבבים", "character": "קולות רקע" },
+      { "personName": "רותי הולצמן", "role": "dubber", "heading": "מדבבים", "character": "קולות רקע" },
+      { "personName": "רוני וייס", "role": "singer", "heading": "מוזיקה", "character": "ניהול מוזיקלי" }
+    ]
+  },
+  {
+    "id": "ht-aladyn-2",
+    "title": "אלאדין 2 - שובו של ג'אפר",
+    "originalTitle": "The Return of Jafar",
+    "year": 1994,
+    "kind": "film_dubbed_foreign",
+    "summary": "ג'אפר חוזר מההמערה ונוקם בכל מי שכלא אותו במנורה",
+    "runtimeMinutes": 69,
+    "genres": ["אנימציה", "ילדים", "מדובב - זר", "מוזיקלי", "פנטזיה", "רומנטיקה"],
+    "ishimNotes": [
+      { "heading": "מאחורי הקלעים", "items": ["ראה גם סדרת ההמשך אלאדין"] }
+    ],
+    "entryAuthors": ["ברק חננאל"],
+    "sourceUrl": "https://web.archive.org/web/20210723223730/https://www.ishim.co.il/m.php?s=%D7%90%D7%9C%D7%90%D7%93%D7%99%D7%9F+2+-+%D7%A9%D7%95%D7%91%D7%95+%D7%A9%D7%9C+%D7%92%27%D7%90%D7%A4%D7%A8",
+    "credits": [
+      { "personName": "שפרירה זכאי", "role": "dub_director", "heading": "בימוי דיבוב" },
+      { "personName": "שפרירה זכאי", "role": "producer", "heading": "הפקת דיבוב" },
+      { "personName": "אלון אופיר", "role": "dubber", "heading": "מדבבים", "character": "אלאדין" },
+      { "personName": "רמה מסינגר", "role": "dubber", "heading": "מדבבים", "character": "הנסיכה יסמין" },
+      { "personName": "טוביה צפיר", "role": "dubber", "heading": "מדבבים", "character": "הג'יני" },
+      { "personName": "אוהד שחר", "role": "dubber", "heading": "מדבבים", "character": "יאגו" },
+      { "personName": "אברהם מור", "role": "dubber", "heading": "מדבבים", "character": "הסולטן" },
+      { "personName": "שמעון כהן", "role": "dubber", "heading": "מדבבים", "character": "ראזול" },
+      { "personName": "יובל זמיר", "role": "dubber", "heading": "מדבבים", "character": "אביס מאל" },
+      { "personName": "אלי גורנשטיין", "role": "dubber", "heading": "מדבבים", "character": "ג'אפר" },
+      { "personName": "יהויכין פרידלנדר", "role": "dubber", "heading": "מדבבים", "character": "שודד / קולות רקע" },
+      { "personName": "גיל זמק", "role": "dubber", "heading": "מדבבים", "character": "שודד / קולות רקע" },
+      { "personName": "יעקב בוך", "role": "dubber", "heading": "מדבבים", "character": "שודד / קולות רקע" },
+      { "personName": "שפרירה זכאי", "role": "dubber", "heading": "מדבבים", "character": "אישה ענייה" },
+      { "personName": "יובל זמיר", "role": "singer", "heading": "מוזיקה", "character": "שיר פתיחה (ביצוע)" },
+      { "personName": "רוני וייס", "role": "singer", "heading": "מוזיקה", "character": "ניהול מוזיקלי" }
+    ]
+  },
+  {
+    "id": "ht-aladyn-3",
+    "title": "אלאדין 3 - אלאדין ומלך הגנבים",
+    "originalTitle": "Aladdin and the King of Thieves",
+    "year": 1996,
+    "kind": "film_dubbed_foreign",
+    "summary": "אלאדין מוצא את אביו ומגלה שהוא מנהיג חבורה של ארבעים שודדים",
+    "runtimeMinutes": 80,
+    "genres": ["אנימציה", "ילדים", "מדובב - זר"],
+    "entryAuthors": ["ברק חננאל"],
+    "sourceUrl": "https://web.archive.org/web/20210722214309/https://www.ishim.co.il/m.php?s=%D7%90%D7%9C%D7%90%D7%93%D7%99%D7%9F+3+-+%D7%90%D7%9C%D7%90%D7%93%D7%99%D7%9F+%D7%95%D7%9E%D7%9C%D7%9A+%D7%94%D7%92%D7%A0%D7%91%D7%99%D7%9D",
+    "credits": [
+      { "personName": "שפרירה זכאי", "role": "dub_director", "heading": "בימוי דיבוב" },
+      { "personName": "שפרירה זכאי", "role": "producer", "heading": "הפקת דיבוב" },
+      { "personName": "אלון אופיר", "role": "dubber", "heading": "מדבבים", "character": "אלאדין" },
+      { "personName": "רמה מסינגר", "role": "dubber", "heading": "מדבבים", "character": "הנסיכה יסמין" },
+      { "personName": "טוביה צפיר", "role": "dubber", "heading": "מדבבים", "character": "הג'יני" },
+      { "personName": "אוהד שחר", "role": "dubber", "heading": "מדבבים", "character": "יאגו" },
+      { "personName": "אברהם מור", "role": "dubber", "heading": "מדבבים", "character": "הסולטן" },
+      { "personName": "שמעון כהן", "role": "dubber", "heading": "מדבבים", "character": "ראזול" },
+      { "personName": "שמוליק טנא", "role": "dubber", "heading": "מדבבים", "character": "פאזאל" },
+      { "personName": "דב רייזר", "role": "dubber", "heading": "מדבבים", "character": "קאסים" },
+      { "personName": "יובל זמיר", "role": "dubber", "heading": "מדבבים", "character": "סאלוק" },
+      { "personName": "עפרון אטקין", "role": "dubber", "heading": "מדבבים", "character": "צ'אבס" },
+      { "personName": "יהויכין פרידלנדר", "role": "dubber", "heading": "מדבבים", "character": "ג'ינגס" },
+      { "personName": "שפרירה זכאי", "role": "dubber", "heading": "מדבבים", "character": "אורקל" },
+      { "personName": "מומי לוי", "role": "singer", "heading": "מוזיקה", "character": "ביצוע שיר הסיום (הרוכל)" },
+      { "personName": "רוני וייס", "role": "singer", "heading": "מוזיקה", "character": "ניהול מוזיקלי" }
+    ]
+  }
+]
