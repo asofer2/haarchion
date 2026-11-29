@@ -13,14 +13,15 @@ import type {
 } from "./types";
 import { roleToActivity } from "./types";
 
-const NOW = "2026-10-25T00:00:00.000Z";
-/** הבובודים (2002) — עמוד הופ תמיר. אין ערך קודם בארכיון. */
+const NOW = "2026-11-29T00:00:00.000Z";
+/**
+ * הבובודים (2002). עמוד הופ תמיר בשם הזה מציג את צוות פוקהונטס 2,
+ * ולכן הליהוק נשען על ארכיון אישים: גמדים בספינה מעופפת.
+ */
 export const HBOBODIM_2002_ID = "ht-hbvbvdym";
 const TITLE = "הבובודים";
 const YEAR = 2002;
-const SOURCE_URL =
-  "https://sites.google.com/view/hoptamir/%D7%94%D7%91%D7%95%D7%91%D7%95%D7%93%D7%99%D7%9D-2002-%D7%90%D7%99%D7%A9%D7%99%D7%9D";
-const SOURCE_NOTE = "ערוץ הופ תמיר";
+const SOURCE_NOTE = "אישים";
 
 type CreditRow = {
   personName: string;
@@ -29,50 +30,34 @@ type CreditRow = {
   character?: string;
 };
 
-/**
- * Right column = person, left column = role.
- * בימוי דיבוב / הפקת דיבוב are crew headings, not character names.
- * «ילד» and «גוגונאס» sit beside the person link in the same cell.
- */
+/** ליהוק מארכיון אישים. בלי דמות — השם מופיע ברשימת ההפקה בלי שיוך. */
 const CREDITS: CreditRow[] = [
-  { personName: "שפרירה זכאי", role: "dub_director", heading: "בימוי דיבוב" },
-  { personName: "שפרירה זכאי", role: "producer", heading: "הפקת דיבוב" },
-  { personName: "רמה מסינגר", role: "dubber", heading: "מדבבים", character: "פוקהונטס" },
-  { personName: "אלון אופיר", role: "dubber", heading: "מדבבים", character: "ג'ון רולף" },
-  { personName: "יגאל שדה", role: "dubber", heading: "מדבבים", character: "ג'ון סמית" },
-  { personName: "דני ליטני", role: "dubber", heading: "מדבבים", character: "המושל רטקליף" },
-  { personName: "דב רייזר", role: "dubber", heading: "מדבבים", character: "צ'יף פוהאטאן" },
-  { personName: "שרית וינו אלעד", role: "dubber", heading: "מדבבים", character: "נאקומה" },
-  { personName: "נחמה הנדל", role: "dubber", heading: "מדבבים", character: "סבתא-רבא" },
-  { personName: "איציק סיידוף", role: "dubber", heading: "מדבבים", character: "המלך ג'יימס" },
-  { personName: "יעל פרל בקר", role: "dubber", heading: "מדבבים", character: "המלכה אן" },
-  { personName: "אפי בן ישראל", role: "dubber", heading: "מדבבים", character: "גברת ג'נקינס" },
-  { personName: "גיל סגל", role: "dubber", heading: "מדבבים", character: "ילד" },
-  { personName: "עפרון אטקין", role: "dubber", heading: "מדבבים", character: "גוגונאס" },
-  { personName: "גיל זמק", role: "dubber", heading: "מדבבים", character: "דמויות שונות" },
-  { personName: "יובל זמיר", role: "dubber", heading: "מדבבים", character: "דמויות שונות" },
-  { personName: "מומי לוי", role: "dubber", heading: "מדבבים", character: "דמויות שונות" },
-  { personName: "שמוליק טנא", role: "dubber", heading: "מדבבים", character: "דמויות שונות" },
-  { personName: "שמעון כהן", role: "dubber", heading: "מדבבים", character: "דמויות שונות" },
-  { personName: "שפרירה זכאי", role: "dubber", heading: "מדבבים", character: "דמויות שונות" },
-  {
-    personName: "רוני וייס",
-    role: "singer",
-    heading: "מוזיקה",
-    character: "ניהול מוזיקלי",
-  },
+  { personName: "ניקו בר", role: "dub_director", heading: "בימוי דיבוב" },
+  { personName: "אורית יואלי סנה", role: "producer", heading: "הפקת דיבוב" },
+  { personName: "יעקב בוך", role: "dubber", heading: "מדבבים", character: "קפטן בוב / דמויות שונות" },
+  { personName: "שמעון כהן", role: "dubber", heading: "מדבבים", character: "קורניליוס / דמויות שונות" },
+  { personName: "גיא פרידמן", role: "dubber", heading: "מדבבים" },
+  { personName: "טליה גיחון", role: "dubber", heading: "מדבבים" },
+  { personName: "מיכל לוי", role: "dubber", heading: "מדבבים", character: "פטרונלה" },
+  { personName: "עדי וייס", role: "dubber", heading: "מדבבים" },
+  { personName: "רוברט הניג", role: "dubber", heading: "מדבבים", character: "פריץ / איין / רב בוב / דמויות שונות" },
+  { personName: "איילת קורץ", role: "dubber", heading: "מדבבים" },
+  { personName: "ניקו בר", role: "dubber", heading: "מדבבים", character: "ד\"ר בוב / מספר" },
+  { personName: "רמה מסינגר", role: "singer", heading: "מוזיקה", character: "שיר פתיחה (ביצוע)" },
+  { personName: "שמוליק טנא", role: "composer", heading: "מוזיקה", character: "שיר פתיחה (ניהול מוזיקלי)" },
+  { personName: "עמרי כהן", role: "singer", heading: "מוזיקה" },
 ];
 
 const PRODUCTION: Production = {
   id: HBOBODIM_2002_ID,
   title: TITLE,
   year: YEAR,
-  kind: "film_dubbed_foreign",
-  summary: "",
-  genres: ["אנימציה", "ילדים", "מדובב - זר", "מוזיקלי", "מלחמה", "מתח"],
+  kind: "series_dubbed_foreign",
+  summary: "הבובודים הם חבורת גמדים שמפליגה על ספינה מעופפת אי שם ברחבי החלל",
+  genres: ["אנימציה", "הרפתקאות", "ילדים", "מדובב - זר", "קומדיה"],
+  ishimClassic: true,
   imageUrl: portrait(TITLE),
   sourceNote: SOURCE_NOTE,
-  sourceUrl: SOURCE_URL,
   createdAt: NOW,
   updatedAt: NOW,
 };
@@ -85,7 +70,7 @@ function isThisProduction(production: Production): boolean {
 
 function activitiesFor(role: CreditRole): ActivityCategory[] {
   const activity = roleToActivity(role);
-  return activity === "film" ? ["film"] : [activity, "film"];
+  return activity === "series" ? ["series"] : [activity, "series"];
 }
 
 function stubPerson(name: string, role: CreditRole): Person {
@@ -94,11 +79,10 @@ function stubPerson(name: string, role: CreditRole): Person {
     id: `ht-${slugify(canonical) || "person"}`,
     name: canonical,
     nicknames: [],
-    bio: `מדבב/ת ועורך/ת מדיה — ערך מתוך ארכיון ערוץ הופ תמיר («${TITLE}», ${YEAR}).`,
-    tags: ["דיבוב", "הופ תמיר"],
+    bio: "",
+    tags: ["דיבוב"],
     activities: activitiesFor(role),
     sourceNote: SOURCE_NOTE,
-    sourceUrl: SOURCE_URL,
     imageUrl: portrait(canonical),
     createdAt: NOW,
     updatedAt: NOW,
@@ -127,7 +111,7 @@ function resolvePersonId(
   return person.id;
 }
 
-/** הבובודים (2002) — מעמוד הופ תמיר. מוסיף הפקה חדשה ולא נוגע בערכים משנה אחרת. */
+/** הבובודים (2002) — מעדכן את ערך הארכיון ומחליף ליהוק פוקהונטס שנכנס מעמוד הופ שגוי. */
 export function applyIshimHbobodim2002(data: ArchiveData): ArchiveData {
   const productions = [...data.productions];
   const duplicateIds = new Set<string>();
