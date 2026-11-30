@@ -970,7 +970,13 @@ function mergeArchives(local: ArchiveData, remote: ArchiveData): ArchiveData {
   for (const p of local.people) {
     if (!peopleById.has(p.id)) peopleById.set(p.id, p);
   }
+  const sameNamedCredit = (c: Credit) => {
+    const name = normalizePersonName(peopleById.get(c.personId)?.name || "");
+    if (!name) return "";
+    return `${c.productionId}|${name}|${c.role}|${normalizePersonName(c.characterName || "")}|${c.year || ""}|${c.endYear || ""}`;
+  };
   const credits = new Map<string, Credit>();
+  const namedCredits = new Set<string>();
   for (const c of remote.credits) {
     const k = creditKey(c);
     const existing = credits.get(k);
@@ -980,6 +986,8 @@ function mergeArchives(local: ArchiveData, remote: ArchiveData): ArchiveData {
         ? preferCreditCharacter(existing, c, peopleById.get(c.personId)?.name)
         : c
     );
+    const named = sameNamedCredit(c);
+    if (named) namedCredits.add(named);
   }
   for (const c of local.credits) {
     if (
@@ -989,10 +997,14 @@ function mergeArchives(local: ArchiveData, remote: ArchiveData): ArchiveData {
     ) {
       continue;
     }
+    const named = sameNamedCredit(c);
+    if (named && namedCredits.has(named)) continue;
     const k = creditKey(c);
     const existing = credits.get(k);
-    if (!existing) credits.set(k, c);
-    else {
+    if (!existing) {
+      credits.set(k, c);
+      if (named) namedCredits.add(named);
+    } else {
       credits.set(
         k,
         preferCreditCharacter(existing, c, peopleById.get(c.personId)?.name)

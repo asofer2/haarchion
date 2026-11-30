@@ -13,6 +13,8 @@ export const LEGACY_PRODUCTION_IDS: Record<string, string> = {
   "ishim-amyl-vhblshym": "ht-amyl-vhblshym",
   "ishim-alpa-vavmgh": "ht-alpa-vavmgh",
   "ishim-antvny-hnmlh": "ht-antvny-hnmlh",
+  "ht-bnnvt-bpygmvvt": "ishim-bnnvt-bpygmvt",
+  "ishim-nbchrt-gybvry-hal": "ht-nbchrt-gybvry-hal",
   "ishim-byt-spr-lpyvt": "ht-byt-spr-lpyvt",
 };
 
@@ -31,6 +33,8 @@ export const CANONICAL_PRODUCTION_ID_BY_TITLE: Record<string, string> = {
   "בית ספר לפיות": "ht-byt-spr-lpyvt",
   "אלאדין 2 - שובו של ג'אפר": "ht-aladyn-2",
   "אלאדין 3 - אלאדין ומלך הגנבים": "ht-aladyn-3",
+  "אגדת טרזן": "ishim-agdt-trzn",
+  "נבחרת גיבורי העל": "ht-nbchrt-gybvry-hal",
 };
 
 export function canonicalProductionId(id: string): string {
