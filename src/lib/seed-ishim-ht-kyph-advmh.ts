@@ -134,6 +134,11 @@ const PRODUCTION: Production = {
   updatedAt: NOW,
 };
 
+/** הפקת הקטלוג — המזהה שדפי אישים והפקות מקשרים אליו. */
+export function hoodwinked2006Production(): Production {
+  return PRODUCTION;
+}
+
 function normTitle(title: string): string {
   return title
     .replace(/['׳:]/g, "")

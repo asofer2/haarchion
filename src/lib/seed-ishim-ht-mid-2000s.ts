@@ -1,5 +1,6 @@
 import { canonicalPersonName } from "./aliases";
 import { assignBillingOrders } from "./credit-order";
+import { hoodwinked2006Production } from "./seed-ishim-ht-kyph-advmh";
 import { normalizePersonName } from "./dedupe";
 import { slugify } from "./ids";
 import { portrait } from "./portrait";
@@ -37,32 +38,12 @@ function show(
   return { production, credits, matches };
 }
 
-const HOOD_ID = "ishim-kyph-advmh-hsypvr-hamyty";
 const BEAR_ID = "brother-bear-he";
 const BEAR2_ID = "ishim-achy-hdvb-2";
 /** הכתובת הקיימת באתר לסרט 2004. */
 export const THUNDER_FILM_ID = "ishim-knpy-hram";
 export const THUNDER_SERIES_ID = "ishim-knpy-hram-sdrh";
 const RANGE_ID = "ishim-mrd-hchyvt";
-
-const HOOD: Production = {
-  id: HOOD_ID,
-  title: "כיפה אדומה - הסיפור האמיתי",
-  originalTitle: "Hoodwinked!",
-  year: 2006,
-  kind: "film_dubbed_foreign",
-  summary:
-    "חוקר מגיע לביתה של סבתא וחוקר את כל הדמויות בסיפור בנוגע למה שקרה. כך מתקבל אותו סיפור מנקודות מבט שונות",
-  genres: ["אנימציה", "ילדים", "מדובב - זר", "פשע"],
-  runtimeMinutes: 80,
-  ishimClassic: true,
-  imageUrl: portrait("כיפה אדומה - הסיפור האמיתי", "Hoodwinked"),
-  sourceNote: SOURCE_NOTE,
-  sourceUrl:
-    "https://sites.google.com/view/hoptamir/%D7%9B%D7%99%D7%A4%D7%94-%D7%90%D7%93%D7%95%D7%9E%D7%94-%D7%94%D7%A1%D7%99%D7%A4%D7%95%D7%A8-%D7%94%D7%90%D7%9E%D7%99%D7%AA%D7%99-2006-%D7%90%D7%99%D7%A9%D7%99%D7%9D",
-  createdAt: NOW,
-  updatedAt: NOW,
-};
 
 const BEAR: Production = {
   id: BEAR_ID,
@@ -179,34 +160,6 @@ function music(name: string, character: string): Row {
 }
 
 const SHOWS: Show[] = [
-  show(
-    HOOD,
-    [
-      crew("שפרירה זכאי", "dub_director", "בימוי דיבוב"),
-      crew("שפרירה זכאי", "producer", "הפקת דיבוב"),
-      dub("אגם רודברג", 'כיפה "כיפ" אדומה'),
-      dub("אלי גורנשטיין", "הזאב"),
-      dub("עידו מוסרי", "טוויצ'י"),
-      dub("מיקי קם", "סבתא"),
-      dub("יובל זמיר", "הצייד"),
-      dub("טל פרידמן", "ניקי הצפרדע"),
-      dub("יורם יוספסברג", "המפקח גריזלי"),
-      dub("שמעון כהן", "הבלש ביל החסידה / דמויות שונות"),
-      dub("מומי לוי", "התייש המזמר"),
-      dub("אלון אופיר", "בוינגו"),
-      dub("דורון רביץ", "ריטה התנית"),
-      dub("דב רייזר", "דולף / דמויות שונות"),
-      dub("מיכה אוזין סליאן", "דמויות שונות"),
-      dub("איציק סיידוף", "דמויות שונות"),
-      dub("אדם זמק", "נקר / ילדים"),
-      dub("שירה זמק", "ילדות"),
-      music("מומי לוי", "שירה"),
-      music("רוני וייס", "ניהול מוזיקלי"),
-    ],
-    (production) =>
-      production.id === HOOD_ID ||
-      (production.title === HOOD.title && production.year === 2006)
-  ),
   show(
     BEAR,
     [
@@ -356,6 +309,11 @@ export function hopMid2000sProduction(
   title: string,
   year?: number
 ): Production | undefined {
+  // נשאר ב-ht-kyph-advmh. רשימת אמצע שנות ה-2000 לא דורסת אותו למזהה הישן.
+  if (title === "כיפה אדומה - הסיפור האמיתי") {
+    if (!year || year === 2006) return hoodwinked2006Production();
+    return undefined;
+  }
   if (title === "כנפי הרעם") {
     if (!year || year === 2004) return THUNDER;
     if (year >= 1990 && year <= 1999) return THUNDER_SERIES;
