@@ -40,7 +40,17 @@ function c(
 
 /** People named in the PPTX (or Wikipedia cast for משטרת האגדות) who were missing */
 export const PPTX_DUBBERS_PEOPLE: Person[] = [
-  p("tmyr-svpr", "תמיר סופר"),
+  {
+    ...p("tmyr-svpr", "תמיר סופר"),
+    discography: [
+      {
+        title: "תמירוש והדיבובים שלו",
+        year: 2026,
+        kind: "סינגל",
+        note: "תמירוש",
+      },
+    ],
+  },
   p("avrly-tgr", "אורלי תגר"),
   p("namh-avzn", "נעמה אוזן"),
   p("yakb-bvk", "יעקב בוך"),
