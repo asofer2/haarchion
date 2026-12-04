@@ -63,6 +63,11 @@ import { applyIshimHopCastNov29 } from "./seed-ishim-ht-cast-nov29";
 import { applyIshimHopCastNov30 } from "./seed-ishim-ht-cast-nov30";
 import { applyIshimHopCastDec01 } from "./seed-ishim-ht-cast-dec01";
 import { applyIshimBnotHazahav } from "./seed-ishim-bnot-hazahav";
+import {
+  applyIshimAvatar,
+  applyIshimFindingDory,
+  applyTamirSoferSong,
+} from "./seed-ishim-cast-order";
 
 /** ערכי אישים/הפקות שלא בארכיון הגדול — מיושמים אחרי applyIshimArchive */
 export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
@@ -76,7 +81,10 @@ export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
       },
     ])
   );
-  const patched = applyIshimHopCastDec01(
+  const patched = applyTamirSoferSong(
+  applyIshimFindingDory(
+  applyIshimAvatar(
+  applyIshimHopCastDec01(
   applyIshimHopCastNov30(
   applyIshimHopCastNov29(
   applyIshimAladdinFilms(
@@ -186,6 +194,9 @@ export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
   )
       )
     )
+  )
+  )
+  )
   )
   )
   )
