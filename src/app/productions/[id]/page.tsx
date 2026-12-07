@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { ArchiveSkeleton } from "@/components/ArchiveSkeleton";
@@ -313,10 +313,20 @@ function IshimProductionBody({
 
 export default function ProductionDetailPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
   const { data, loading, error } = useArchive();
   const { user } = useAuth();
 
-  const routeId = canonicalProductionId(resolveRouteId(params.id));
+  const requestedId = resolveRouteId(params.id);
+  const routeId = canonicalProductionId(requestedId);
+  const targetReady = Boolean(
+    (data && findById(data.productions, routeId)) || findSeedProduction(routeId)
+  );
+  useEffect(() => {
+    if (!requestedId || requestedId === routeId || !targetReady) return;
+    router.replace(`/productions/${encodeURIComponent(routeId)}`);
+  }, [requestedId, routeId, targetReady, router]);
+
   const fromArchive =
     (data ? findById(data.productions, routeId) : undefined) ??
     findSeedProduction(routeId);

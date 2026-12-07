@@ -1,4 +1,9 @@
 import { kindMatchesActivity } from "./filmography";
+import { canonicalProductionId } from "./production-aliases";
+import {
+  HOODWINKED_2006_ID,
+  hoodwinked2006Production,
+} from "./seed-ishim-ht-kyph-advmh";
 import {
   ACTIVITY_LABELS,
   ACTIVITY_SEARCH_ALIASES,
@@ -163,12 +168,25 @@ export function searchArchive(data: ArchiveData, query: string): SearchResults {
   const series: Production[] = [];
   const films: Production[] = [];
   const productions: Production[] = [];
+  const shownIds = new Set<string>();
+
+  const productionForResult = (production: Production): Production => {
+    const canonicalId = canonicalProductionId(production.id);
+    if (canonicalId === production.id) return production;
+    const canonical = productionById.get(canonicalId);
+    if (canonical) return canonical;
+    if (canonicalId === HOODWINKED_2006_ID) return { ...hoodwinked2006Production() };
+    return production;
+  };
 
   for (const production of data.productions) {
     if (!matchedProductions.has(production.id)) continue;
-    if (isSeriesProduction(production)) series.push(production);
-    else if (isFilmProduction(production)) films.push(production);
-    else productions.push(production);
+    const shown = productionForResult(production);
+    if (shownIds.has(shown.id)) continue;
+    shownIds.add(shown.id);
+    if (isSeriesProduction(shown)) series.push(shown);
+    else if (isFilmProduction(shown)) films.push(shown);
+    else productions.push(shown);
   }
 
   series.sort(byYearThenTitle);

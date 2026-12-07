@@ -17,7 +17,7 @@ import {
 } from "./firebase-session";
 import { ensureCloudImageUrl } from "./cloud-storage";
 import { SEED } from "./seed";
-import { findById, slugify as makeSlug } from "./ids";
+import { findById, resolveRouteId, slugify as makeSlug } from "./ids";
 import { normalizeImageUrl } from "./portrait";
 import { dedupeArchive, normalizePersonName } from "./dedupe";
 import { ensureFilmographies, FILMOGRAPHY_FILLER_IDS } from "./filmography";
@@ -32,7 +32,13 @@ import {
 import { applyIshimHopCast } from "./seed-ishim-hop-cast";
 import { applyIshimPersonPatches } from "./seed-ishim-patches";
 import { applyCatalogFixes } from "./seed-approved-cast";
+import { canonicalProductionId } from "./production-aliases";
 import { formatProductionTitle } from "./production-title";
+import {
+  HOODWINKED_2006_ID,
+  hoodwinked2006Production,
+  hoodwinked2006Resolved,
+} from "./seed-ishim-ht-kyph-advmh";
 import {
   defaultCreditRole,
   defaultProductionKind,
@@ -48,21 +54,72 @@ import {
 
 export { slugify, findById, resolveRouteId } from "./ids";
 
+/** People created only so the Hoodwinked page can name its cast. */
+const hoodwinkedPeople = new Map<string, Person>();
+
+function productionCreditBelongs(credit: Credit, productionId: string): boolean {
+  const canonical = canonicalProductionId(productionId);
+  return (
+    credit.productionId === productionId ||
+    credit.productionId === canonical ||
+    canonicalProductionId(credit.productionId) === canonical
+  );
+}
+
+function withCanonicalProduction(credit: Credit, productionId: string): Credit {
+  const canonical = canonicalProductionId(productionId);
+  if (credit.productionId === canonical) return credit;
+  return { ...credit, productionId: canonical };
+}
+
+function dedupeProductionCredits(credits: Credit[]): Credit[] {
+  const seen = new Set<string>();
+  const out: Credit[] = [];
+  for (const credit of credits) {
+    const key = `${credit.personId}|${credit.role}|${credit.heading || ""}|${credit.characterName || ""}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(credit);
+  }
+  return out;
+}
+
+function hoodwinkedCredits(people: Person[]): Credit[] {
+  const resolved = hoodwinked2006Resolved(people);
+  for (const person of resolved.people) hoodwinkedPeople.set(person.id, person);
+  return resolved.credits;
+}
+
 /** Seed row for a public URL, even when a local overlay hid it. */
 export function findSeedProduction(
   rawId: string | string[] | undefined
 ): Production | undefined {
-  return findById(SEED.productions, rawId);
+  const id = resolveRouteId(rawId);
+  const canonical = canonicalProductionId(id);
+  if (canonical === HOODWINKED_2006_ID) return { ...hoodwinked2006Production() };
+  return findById(SEED.productions, canonical) || findById(SEED.productions, id);
 }
 
 export function creditsForProduction(
   data: ArchiveData | null,
   productionId: string
 ): Credit[] {
-  const fromData =
-    data?.credits.filter((c) => c.productionId === productionId) ?? [];
+  const fromData = dedupeProductionCredits(
+    (data?.credits ?? [])
+      .filter((credit) => productionCreditBelongs(credit, productionId))
+      .map((credit) => withCanonicalProduction(credit, productionId))
+  );
   if (fromData.length > 0) return fromData;
-  return SEED.credits.filter((c) => c.productionId === productionId);
+  const fromSeed = dedupeProductionCredits(
+    SEED.credits
+      .filter((credit) => productionCreditBelongs(credit, productionId))
+      .map((credit) => withCanonicalProduction(credit, productionId))
+  );
+  if (fromSeed.length > 0) return fromSeed;
+  if (canonicalProductionId(productionId) === HOODWINKED_2006_ID) {
+    return hoodwinkedCredits(data?.people ?? []);
+  }
+  return [];
 }
 
 /** People named on these credits. Archive records override seed when both exist. */
@@ -74,6 +131,11 @@ export function peopleByIds(ids: Iterable<string>, extra: Person[] = []): Person
   }
   for (const person of extra) {
     if (wanted.has(person.id)) map.set(person.id, person);
+  }
+  for (const id of wanted) {
+    if (map.has(id)) continue;
+    const stub = hoodwinkedPeople.get(id);
+    if (stub) map.set(id, stub);
   }
   return [...map.values()];
 }
