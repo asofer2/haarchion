@@ -63,6 +63,7 @@ import { applyIshimHopCastNov29 } from "./seed-ishim-ht-cast-nov29";
 import { applyIshimHopCastNov30 } from "./seed-ishim-ht-cast-nov30";
 import { applyIshimHopCastDec01 } from "./seed-ishim-ht-cast-dec01";
 import { applyIshimHop2023Pages } from "./seed-ishim-ht-2023-pages";
+import { applyIshimGeorgeAndMiki } from "./seed-ishim-george-miki";
 import { applyIshimBnotHazahav } from "./seed-ishim-bnot-hazahav";
 
 /** ערכי אישים/הפקות שלא בארכיון הגדול — מיושמים אחרי applyIshimArchive */
@@ -77,7 +78,8 @@ export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
       },
     ])
   );
-  const patched = applyIshimHop2023Pages(
+  const patched = applyIshimGeorgeAndMiki(
+  applyIshimHop2023Pages(
   applyIshimHopCastDec01(
   applyIshimHopCastNov30(
   applyIshimHopCastNov29(
@@ -188,6 +190,7 @@ export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
   )
       )
     )
+  )
   )
   )
   )
