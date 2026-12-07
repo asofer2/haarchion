@@ -123,7 +123,7 @@ const PRODUCTION: Production = {
   kind: "film_dubbed_foreign",
   summary:
     "חוקר מגיע לביתה של סבתא וחוקר את כל הדמויות בסיפור בנוגע למה שקרה. כך מתקבל אותו סיפור מנקודות מבט שונות",
-  genres: ["אנימציה", "ילדים", "מדובב - זר", "מוזיקלי", "פשע", "קומדיה"],
+  genres: ["אנימציה", "ילדים", "מדובב - זר", "פשע"],
   runtimeMinutes: 80,
   ishimKeys: ["סדרת סרטים"],
   ishimClassic: true,
@@ -137,6 +137,27 @@ const PRODUCTION: Production = {
 /** הפקת הקטלוג — המזהה שדפי אישים והפקות מקשרים אליו. */
 export function hoodwinked2006Production(): Production {
   return PRODUCTION;
+}
+
+/**
+ * קרדיטים כשהארכיון שנטען עדיין מצביע רק על המזהה הישן,
+ * או כשאין קרדיטים על ht-kyph-advmh.
+ */
+export function hoodwinked2006Resolved(people: Person[]): {
+  credits: Credit[];
+  people: Person[];
+} {
+  const applied = applyIshimHoodwinked2006({
+    people: [...people],
+    productions: [],
+    credits: [],
+    contributions: [],
+  });
+  const known = new Set(people.map((person) => person.id));
+  return {
+    credits: applied.credits,
+    people: applied.people.filter((person) => !known.has(person.id)),
+  };
 }
 
 function normTitle(title: string): string {
