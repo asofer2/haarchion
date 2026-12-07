@@ -35,6 +35,8 @@ export const CANONICAL_PRODUCTION_ID_BY_TITLE: Record<string, string> = {
   "אלאדין 3 - אלאדין ומלך הגנבים": "ht-aladyn-3",
   "אגדת טרזן": "ishim-agdt-trzn",
   "נבחרת גיבורי העל": "ht-nbchrt-gybvry-hal",
+  "ג'ורג' מלך הג'ונגל": "ishim-gvrg-mlk-hgvngl",
+  "קטעים עם מיקי והחבר'ה": "ishim-ktaym-am-myky-vhchbrh",
 };
 
 export function canonicalProductionId(id: string): string {
