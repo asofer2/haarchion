@@ -64,6 +64,7 @@ import { applyIshimHopCastNov30 } from "./seed-ishim-ht-cast-nov30";
 import { applyIshimHopCastDec01 } from "./seed-ishim-ht-cast-dec01";
 import { applyIshimHop2023Pages } from "./seed-ishim-ht-2023-pages";
 import { applyIshimHopMufasaTaliTales } from "./seed-ishim-ht-mufasa-tali-tales";
+import { applyIshimHeadlessHorseman1998 } from "./seed-ishim-ht-prsh-bly-rash-1998";
 import { applyIshimGeorgeAndMiki } from "./seed-ishim-george-miki";
 import { applyIshimBnotHazahav } from "./seed-ishim-bnot-hazahav";
 
@@ -79,7 +80,8 @@ export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
       },
     ])
   );
-  const patched = applyIshimHopMufasaTaliTales(
+  const patched = applyIshimHeadlessHorseman1998(
+  applyIshimHopMufasaTaliTales(
   applyIshimGeorgeAndMiki(
   applyIshimHop2023Pages(
   applyIshimHopCastDec01(
@@ -192,6 +194,7 @@ export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
   )
       )
     )
+  )
   )
   )
   )
