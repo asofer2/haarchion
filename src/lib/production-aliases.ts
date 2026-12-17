@@ -18,6 +18,7 @@ export const LEGACY_PRODUCTION_IDS: Record<string, string> = {
   "ishim-byt-spr-lpyvt": "ht-byt-spr-lpyvt",
   /** פיטר פן החינוכית, 1991 בארכיון — אותה סדרה כמו 1990–1991. לא ishim-pytr-pn (לא מזהה של הסדרה הזו) ולא סרט 1990. */
   "ishim-pytr-pn-chynvkyt": "ht-peter-pan-adventures",
+  "ishim-pytr-pn-arvts-hyldym": "ht-pytr-pn-2013",
 };
 
 /** Exact classic titles whose role pages should link at the catalog id. */
