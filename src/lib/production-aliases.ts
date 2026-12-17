@@ -16,7 +16,13 @@ export const LEGACY_PRODUCTION_IDS: Record<string, string> = {
   "ht-bnnvt-bpygmvvt": "ishim-bnnvt-bpygmvt",
   "ishim-nbchrt-gybvry-hal": "ht-nbchrt-gybvry-hal",
   "ishim-byt-spr-lpyvt": "ht-byt-spr-lpyvt",
-  /** פיטר פן החינוכית, 1991 בארכיון — אותה סדרה כמו 1990–1991. לא ishim-pytr-pn (לא מזהה של הסדרה הזו) ולא סרט 1990. */
+  /**
+   * פיטר פן בשנים 1989, 1990 ו-1991 — כולם אל הסדרה 1990–1991.
+   * המחזמר (1989), הסרט (1990) והחינוכית (1991).
+   * לא ishim-pytr-pn (אין לו שנה, והוא לא הדף הזה) ולא 2013.
+   */
+  "ishim-pytr-pn-hmchzmr-1989": "ht-peter-pan-adventures",
+  "ishim-pytr-pn-1990": "ht-peter-pan-adventures",
   "ishim-pytr-pn-chynvkyt": "ht-peter-pan-adventures",
   "ishim-pytr-pn-arvts-hyldym": "ht-pytr-pn-2013",
 };

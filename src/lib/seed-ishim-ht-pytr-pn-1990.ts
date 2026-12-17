@@ -167,12 +167,13 @@ function normTitle(title: string): string {
     .trim();
 }
 
-/** הסדרה החינוכית 1990–1991 בלבד. לא סרט 1990, לא דיסני, לא 2013. */
+/** הסדרה 1990–1991, וגם דפי הארכיון של 1989, 1990 ו-1991. לא דיסני 1992 ולא 2013. */
 function isThisShow(production: Production): boolean {
   if (production.year === 2013 || production.year === 2014) return false;
-  if (production.id === "ishim-pytr-pn-1990") return false;
   if (production.id === "ishim-pytr-pn-dysny") return false;
   if (production.id === "ishim-pytr-pn-arvts-hyldym") return false;
+  if (production.id === "ishim-pytr-pn-1990") return true;
+  if (production.id === "ishim-pytr-pn-hmchzmr-1989") return true;
   if (production.id === PETER_PAN_1990_ID) {
     return production.year === YEAR || production.year === END_YEAR;
   }
