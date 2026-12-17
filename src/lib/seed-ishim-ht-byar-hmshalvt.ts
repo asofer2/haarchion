@@ -1,79 +1,205 @@
-import { canonicalPersonName } from "./aliases";
+import { assignBillingOrders } from "./credit-order";
 import { normalizePersonName } from "./dedupe";
-import type { ArchiveData } from "./types";
+import { slugify } from "./ids";
+import { portrait } from "./portrait";
+import type {
+  ActivityCategory,
+  ArchiveData,
+  Credit,
+  CreditRole,
+  Person,
+  Production,
+} from "./types";
+import { roleToActivity } from "./types";
+
+const NOW = "2026-12-17T00:00:00.000Z";
+const SOURCE_NOTE = "ערוץ הופ תמיר";
+const SOURCE_URL =
+  "https://sites.google.com/view/hoptamir/%D7%94%D7%A8%D7%A4%D7%AA%D7%A7%D7%90%D7%95%D7%AA-%D7%91%D7%99%D7%A2%D7%A8-%D7%94%D7%9E%D7%A9%D7%90%D7%9C%D7%95%D7%AA-2026-%D7%90%D7%99%D7%A9%D7%99%D7%9D";
+const TITLE = "הרפתקאות ביער המשאלות";
+export const WISH_FOREST_ID = "ishim-hrptkavt-byar-hmshalvt";
+
+type CreditRow = {
+  personName: string;
+  role: CreditRole;
+  heading: string;
+  character?: string;
+};
 
 /**
- * מדבבים between the Hop Tamir page h1 and the next h1, in that page's order.
- * «ילדות נוספות» has no name on the page. מדבבים אורחים and מוזיקה stay as they are.
- * https://sites.google.com/view/hoptamir/הרפתקאות-ביער-המשאלות-2026-אישים
+ * בין ה-h1 «הרפתקאות ביער המשאלות (1992) אישים» לסוף העמוד.
+ * «יעיעקב שם טוב» בעמוד — יעקב שם טוב. «ילדות נוספות» בלי שם.
+ * אהרון פררה חותם אחרי הציטוטים, לא תחת מוזיקה.
  */
-const DUBBER_ORDER = [
-  "שמעון כהן",
-  "דב רייזר",
-  "אור אזולאי",
-  "אורלי קטן",
-  "אסף קורמן",
-  "ירון דגן",
-] as const;
+const CREDITS: CreditRow[] = [
+  { personName: "יעקב שם טוב", role: "dub_director", heading: "בימוי דיבוב" },
+  { personName: "יעקב שם טוב", role: "producer", heading: "הפקת דיבוב" },
+  {
+    personName: "שמעון כהן",
+    role: "dubber",
+    heading: "מדבבים",
+    character: "שומר היער / תימסרח / משאלונים נוספים",
+  },
+  {
+    personName: "דב רייזר",
+    role: "dubber",
+    heading: "מדבבים",
+    character: "ערפלף / משאלונים נוספים",
+  },
+  {
+    personName: "אור אזולאי",
+    role: "dubber",
+    heading: "מדבבים",
+    character: "דב-רוני / נבת / מישל / מיטל / משאלונים נוספים",
+  },
+  {
+    personName: "אורלי קטן",
+    role: "dubber",
+    heading: "מדבבים",
+    character: "בונבוני / נבנב / שועלונת / בונת / משאלונים נוספים",
+  },
+  { personName: "אסף קורמן", role: "dubber", heading: "מדבבים", character: "שועלול" },
+  { personName: "ירון דגן", role: "dubber", heading: "מדבבים", character: "ילדים נוספים" },
+  {
+    personName: "טל שם טוב",
+    role: "dubber",
+    heading: "מדבבים אורחים",
+    character: "משאלונים נוספים",
+  },
+  {
+    personName: "אורנה כץ",
+    role: "singer",
+    heading: "מוזיקה",
+    character: "שיר פתיחה (ביצוע)",
+  },
+];
 
-function nameKey(name: string): string {
-  return normalizePersonName(canonicalPersonName(name));
+const PRODUCTION: Production = {
+  id: WISH_FOREST_ID,
+  title: TITLE,
+  year: 1992,
+  kind: "series_dubbed_foreign",
+  summary:
+    "סיפורם של ילדים עם משאלות שמבקרים ביער המשאלות הקסום כדי להגשים אותם",
+  genres: ["אנימציה", "הרפתקאות", "חינוכי", "ילדים", "מדובב - זר", "מוזיקלי", "פנטזיה"],
+  originalTitle: "Sylvanian Families",
+  channel: "ערוץ הילדים",
+  runtimeMinutes: 22,
+  episodeCount: 13,
+  ishimClassic: true,
+  ishimNotes: [
+    {
+      heading: "ציטוטים",
+      items: [
+        '"הביעו משאלה לפני השינה, ואולישלום לכם גזםשלום יל אתם תבקרו ביער המשאלות" - שומר היער בתחילת הפתיח',
+        '"אתה קטן, קטנטן, פיצפון" - שומר היער',
+        '"וכך מסתיים לו מסע נוסף אל יער המשאלות, וביקור נוסף אצל המשאלונים החמודים. להתראות לכם, ושכל חלומותיכם תתגשמנה" - שומר היער לקראת סוף כל פרק',
+      ],
+    },
+  ],
+  entryAuthors: ["אהרון פררה"],
+  imageUrl: portrait(TITLE),
+  sourceNote: SOURCE_NOTE,
+  sourceUrl: SOURCE_URL,
+  createdAt: NOW,
+  updatedAt: NOW,
+};
+
+function activitiesFor(role: CreditRole): ActivityCategory[] {
+  const activity = roleToActivity(role);
+  return activity === "film" ? ["film"] : [activity, "film"];
 }
 
-function isWishForest(production: { title: string }): boolean {
-  const title = production.title.replace(/\s+/g, " ").replace(/אישים/g, "").trim();
-  return title === "הרפתקאות ביער המשאלות";
+function stubPerson(name: string, role: CreditRole): Person {
+  return {
+    id: `ht-${slugify(name) || "person"}`,
+    name,
+    nicknames: [],
+    bio: "",
+    tags: ["דיבוב", "הופ תמיר"],
+    activities: activitiesFor(role),
+    sourceNote: SOURCE_NOTE,
+    sourceUrl: SOURCE_URL,
+    imageUrl: portrait(name),
+    createdAt: NOW,
+    updatedAt: NOW,
+  };
 }
 
-/**
- * Reorder existing dubber credits on «הרפתקאות ביער המשאלות» (1992).
- * Does not add a production, person, or credit. Other roles stay untouched.
- * A no-op on the lean seed, before the classic archive has attached the cast.
- */
-export function applyIshimWishForestDubberOrder(data: ArchiveData): ArchiveData {
-  const matches = data.productions.filter(isWishForest);
-  if (!matches.length) return data;
-  const production =
-    matches.find((item) => item.year === 1992) ||
-    matches.find((item) => item.id === "ishim-hrptkavt-byar-hmshalvt") ||
-    matches[0]!;
-
-  const byId = new Map(data.people.map((person) => [person.id, person]));
-  const pageIndex = new Map(DUBBER_ORDER.map((name, index) => [nameKey(name), index]));
-  const dubbers = data.credits
-    .map((credit, index) => ({ credit, index }))
-    .filter(
-      (row) => row.credit.productionId === production.id && row.credit.role === "dubber"
-    );
-  if (!dubbers.length) return data;
-
-  const ranked = dubbers.map((row) => {
-    const person = byId.get(row.credit.personId);
-    const key = person ? nameKey(person.name) : "";
-    return {
-      index: row.index,
-      page: key ? pageIndex.get(key) : undefined,
-      billing: row.credit.billingOrder ?? Number.MAX_SAFE_INTEGER,
-    };
-  });
-  const onPage = ranked
-    .filter((row) => row.page !== undefined)
-    .sort((a, b) => a.page! - b.page! || a.billing - b.billing || a.index - b.index);
-  const offPage = ranked
-    .filter((row) => row.page === undefined)
-    .sort((a, b) => a.billing - b.billing || a.index - b.index);
-
-  const credits = data.credits.slice();
-  let changed = false;
-  let order = 0;
-  for (const row of [...onPage, ...offPage]) {
-    const credit = credits[row.index]!;
-    if (credit.billingOrder !== order) {
-      credits[row.index] = { ...credit, billingOrder: order };
-      changed = true;
-    }
-    order += 1;
+function resolvePersonId(
+  name: string,
+  role: CreditRole,
+  people: Person[],
+  byName: Map<string, Person>,
+  byId: Map<string, Person>
+): string {
+  const existing = byName.get(normalizePersonName(name));
+  if (existing) return existing.id;
+  let person = stubPerson(name, role);
+  if (byId.has(person.id) && byId.get(person.id)!.name !== name) {
+    person = { ...person, id: `${person.id}-2` };
   }
-  if (!changed) return data;
-  return { ...data, credits };
+  if (!byId.has(person.id)) {
+    people.push(person);
+    byId.set(person.id, person);
+    byName.set(normalizePersonName(name), person);
+  }
+  return person.id;
+}
+
+function isWishForest(production: Production): boolean {
+  if (production.id === WISH_FOREST_ID) return true;
+  const title = production.title.replace(/\s+/g, " ").replace(/אישים/g, "").trim();
+  return title === TITLE;
+}
+
+/** הרפתקאות ביער המשאלות (1992) — סנכרון לעמוד הופ תמיר. כתובת העמוד אומרת 2026. */
+export function applyIshimWishForestDubberOrder(data: ArchiveData): ArchiveData {
+  const productions = [...data.productions];
+  const found = productions.filter(isWishForest);
+  const previous =
+    found.find((item) => item.id === WISH_FOREST_ID) ||
+    found.find((item) => item.year === 1992) ||
+    found[0];
+  const kept = productions.filter((item) => !isWishForest(item));
+  kept.push({
+    ...PRODUCTION,
+    imageUrl: previous?.imageUrl || PRODUCTION.imageUrl,
+    createdAt: previous?.createdAt || NOW,
+    updatedAt: NOW,
+  });
+  const replacedIds = new Set(found.map((item) => item.id));
+  replacedIds.add(WISH_FOREST_ID);
+
+  const people = [...data.people];
+  const byId = new Map(people.map((person) => [person.id, person]));
+  const byName = new Map<string, Person>();
+  for (const person of people) {
+    byName.set(normalizePersonName(person.name), person);
+    for (const nick of person.nicknames || []) {
+      const key = normalizePersonName(nick);
+      if (key && !byName.has(key)) byName.set(key, person);
+    }
+  }
+
+  const credits: Credit[] = assignBillingOrders(
+    CREDITS.map((row) => ({
+      personId: resolvePersonId(row.personName, row.role, people, byName, byId),
+      productionId: WISH_FOREST_ID,
+      role: row.role,
+      heading: row.heading,
+      characterName: row.character,
+      year: 1992,
+    }))
+  );
+
+  return {
+    ...data,
+    people,
+    productions: kept,
+    credits: [
+      ...data.credits.filter((credit) => !replacedIds.has(credit.productionId)),
+      ...credits,
+    ],
+  };
 }
