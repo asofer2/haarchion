@@ -25,6 +25,7 @@ import { applyIshimKopyko1993 } from "./seed-ishim-kopyko-1993";
 import { applyIshimKopyko2009 } from "./seed-ishim-kopyko-2009";
 import { applyIshimNalvlym } from "./seed-ishim-nalvlym";
 import { applyIshimPeterPan } from "./seed-ishim-peter-pan";
+import { applyIshimPeterPan1990 } from "./seed-ishim-ht-pytr-pn-1990";
 import { applyIshimPinocchioAdventures1993 } from "./seed-ishim-pinocchio-adventures";
 import { applyIshimSavriMaranan } from "./seed-ishim-savri-maranan";
 import { applyIshimMomiLevy } from "./seed-ishim-momi-levy";
@@ -82,7 +83,8 @@ export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
       },
     ])
   );
-  const patched = applyIshimRoshGadol(
+  const patched = applyIshimPeterPan1990(
+  applyIshimRoshGadol(
   applyIshimWishForestDubberOrder(
   applyIshimHeadlessHorseman1998(
   applyIshimHopMufasaTaliTales(
@@ -198,6 +200,7 @@ export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
   )
       )
     )
+  )
   )
   )
   )
