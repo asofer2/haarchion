@@ -1,0 +1,190 @@
+{
+  "title": "היפהפייה והיחפן",
+  "year": 1989,
+  "kind": "film_dubbed_foreign",
+  "kindLabel": "סרט זר מדובב",
+  "summary": "סיפור רומנטי על כלבת קוקר ספאנייל מתוקה וכלב אשפתות",
+  "genres": [
+    "אנימציה",
+    "דרמה",
+    "ילדים",
+    "מדובב - זר",
+    "מוזיקלי"
+  ],
+  "credits": [
+    {
+      "personName": "שפרירה זכאי",
+      "personS": "שפרירה זכאי",
+      "role": "dub_director",
+      "heading": "בימוי דיבוב",
+      "orderIndex": 0
+    },
+    {
+      "personName": "שפרירה זכאי",
+      "personS": "שפרירה זכאי",
+      "role": "producer",
+      "heading": "הפקת דיבוב",
+      "orderIndex": 1
+    },
+    {
+      "personName": "איילה אשרוב",
+      "personS": "איילה אשרוב",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 2,
+      "character": "ליידי"
+    },
+    {
+      "personName": "מיכה אוזין סליאן",
+      "personS": "מיכה אוזין סליאן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 3,
+      "character": "יחפן"
+    },
+    {
+      "personName": "דב רייזר",
+      "personS": "דב רייזר",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 4,
+      "character": "ג'וק / קריינות"
+    },
+    {
+      "personName": "אריאל פורמן",
+      "personS": "אריאל פורמן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 5,
+      "character": "טראסטי / פדרו"
+    },
+    {
+      "personName": "איציק סיידוף",
+      "personS": "איציק סיידוף",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 6,
+      "character": "ג'ים דיר"
+    },
+    {
+      "personName": "אפי בן ישראל",
+      "personS": "אפי בן ישראל",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 7,
+      "character": "דארלינג / פג"
+    },
+    {
+      "personName": "נורית כהן",
+      "personS": "נורית כהן#שחקנית",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 8,
+      "character": "דודה שרה"
+    },
+    {
+      "personName": "ליליאן ברטו",
+      "personS": "ליליאן ברטו",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 9,
+      "character": "סי / יאם"
+    },
+    {
+      "personName": "אלי גורנשטיין",
+      "personS": "אלי גורנשטיין",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 10,
+      "character": "טוני / לוכד כלבים"
+    },
+    {
+      "personName": "מומי לוי",
+      "personS": "מומי לוי",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 11,
+      "character": "ג'ו"
+    },
+    {
+      "personName": "אוהד שחר",
+      "personS": "אוהד שחר",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 12,
+      "character": "דאגסי / בונה"
+    },
+    {
+      "personName": "רותי הולצמן",
+      "personS": "רותי הולצמן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 13,
+      "character": "דאפי"
+    },
+    {
+      "personName": "אברהם מור",
+      "personS": "אברהם מור",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 14,
+      "character": "בולדוג / שומר גן חיות"
+    },
+    {
+      "personName": "ישראל בידרמן",
+      "personS": "ישראל בידרמן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 15,
+      "character": "בוריס"
+    },
+    {
+      "personName": "שפרירה זכאי",
+      "personS": "שפרירה זכאי",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 16,
+      "character": "אחת מחברותיה של דארלינג"
+    },
+    {
+      "personName": "מומי לוי",
+      "personS": "מומי לוי",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 17,
+      "character": "שירה"
+    },
+    {
+      "personName": "רוני וייס",
+      "personS": "רוני וייס",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 18,
+      "character": "ניהול מוזיקלי"
+    }
+  ],
+  "entryAuthors": [
+    "Nir Bassan",
+    "ברק חננאל",
+    "תמיר סופר"
+  ],
+  "originalTitle": "Lady and the Trump",
+  "runtimeMinutes": 75,
+  "ishimKeys": [
+    "כלב"
+  ],
+  "ishimNotes": [
+    {
+      "heading": "מאחורי הקלעים",
+      "items": [
+        "בסצינת הרדיפה אחרי לוכד הכלבים, טראסטי היה אמור למות לפי התסריט המקורי. וולט דיסני שלא רצה לחזור על הסוף הטראומטי של במבי, שינה את התסריט וטראסטי נפצע ברגלו בלבד ונשאר בחיים"
+      ]
+    },
+    {
+      "heading": "קישורים",
+      "items": [
+        "ראה גם סרט המשך היפהפייה והיחפן 2: ההרפתקה של סקאמפ"
+      ]
+    }
+  ]
+}

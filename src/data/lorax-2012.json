@@ -1,0 +1,252 @@
+{
+  "title": "הלורקס",
+  "year": 2012,
+  "kind": "film_dubbed_foreign",
+  "kindLabel": "סרט זר מדובב",
+  "summary": "טד הצעיר רוצה להביא עץ אמיתי לנערת חלומותיו. בדרך הוא פוגש איש זקן שמספר לו על הלורקס ועל היעלמותם של העצים",
+  "genres": [
+    "אנימציה",
+    "דרמה",
+    "הרפתקאות",
+    "חינוכי",
+    "ילדים",
+    "מדובב - זר",
+    "מדע בדיוני",
+    "מוזיקלי",
+    "נוער",
+    "פנטזיה",
+    "קומדיה"
+  ],
+  "credits": [
+    {
+      "personName": "שרון כהן",
+      "personS": "שרון כהן",
+      "role": "dub_director",
+      "heading": "בימוי דיבוב",
+      "orderIndex": 0
+    },
+    {
+      "personName": "הדס מוזס",
+      "personS": "הדס מוזס",
+      "role": "producer",
+      "heading": "הפקת דיבוב",
+      "orderIndex": 1
+    },
+    {
+      "personName": "יוסי קאנץ",
+      "personS": "יוסי קאנץ",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 2,
+      "character": "הלורקס"
+    },
+    {
+      "personName": "לי בירן",
+      "personS": "לי בירן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 3,
+      "character": "טד וויגינס"
+    },
+    {
+      "personName": "רוני דלומי",
+      "personS": "רוני דלומי",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 4,
+      "character": "אודרי"
+    },
+    {
+      "personName": "דור צויגנבום",
+      "personS": "דור צויגנבום",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 5,
+      "character": "אזלר הזקן"
+    },
+    {
+      "personName": "גילן שחף",
+      "personS": "גילן שחף",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 6,
+      "character": "אזלר הצעיר"
+    },
+    {
+      "personName": "דינה דורון",
+      "personS": "דינה דורון",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 7,
+      "character": "סבתא נורמה"
+    },
+    {
+      "personName": "הילה סורג'ון פישר",
+      "personS": "הילה סורג'ון פישר",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 8,
+      "character": "גברת ויגינס"
+    },
+    {
+      "personName": "חיים זנאתי",
+      "personS": "חיים זנאתי",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 9,
+      "character": "ראש העיר אלוישס או'הר"
+    },
+    {
+      "personName": "עדי קוזלובסקי",
+      "personS": "עדי קוזלובסקי",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 10,
+      "character": "אמא של אזלר"
+    },
+    {
+      "personName": "אמנון וולף",
+      "personS": "אמנון וולף",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 11,
+      "character": "דוד אוב"
+    },
+    {
+      "personName": "דן קיזלר",
+      "personS": "דן קיזלר",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 12,
+      "character": "ברט"
+    },
+    {
+      "personName": "נורית כהן",
+      "personS": "נורית כהן#שחקנית",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 13,
+      "character": "דודה גריזלדה"
+    },
+    {
+      "personName": "אורי יניב",
+      "personS": "אורי יניב",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 14,
+      "character": "קולות רקע"
+    },
+    {
+      "personName": "דודו ניב",
+      "personS": "דודו ניב",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 15,
+      "character": "קולות רקע"
+    },
+    {
+      "personName": "הדר שחף-מעיין",
+      "personS": "הדר שחף-מעיין",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 16,
+      "character": "קולות רקע"
+    },
+    {
+      "personName": "מייה קדוש",
+      "personS": "מייה קדוש",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 17,
+      "character": "קולות רקע"
+    },
+    {
+      "personName": "נועה גורן",
+      "personS": "נועה גורן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 18,
+      "character": "קולות רקע"
+    },
+    {
+      "personName": "סער בדישי",
+      "personS": "סער בדישי",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 19,
+      "character": "קולות רקע"
+    },
+    {
+      "personName": "שרון כהן",
+      "personS": "שרון כהן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 20,
+      "character": "קולות רקע"
+    },
+    {
+      "personName": "לירון לב",
+      "personS": "לירון לב#שחקן",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 21,
+      "character": "מקהלה"
+    },
+    {
+      "personName": "מומי לוי",
+      "personS": "מומי לוי",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 22,
+      "character": "מקהלה"
+    },
+    {
+      "personName": "מיכל רשף",
+      "personS": "מיכל רשף",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 23,
+      "character": "מקהלה"
+    },
+    {
+      "personName": "נעמה לוי",
+      "personS": "נעמה לוי",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 24,
+      "character": "מקהלה"
+    },
+    {
+      "personName": "עדי קוזלובסקי",
+      "personS": "עדי קוזלובסקי",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 25,
+      "character": "מקהלה"
+    },
+    {
+      "personName": "שמעון סמיט",
+      "personS": "שמעון סמיט",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 26,
+      "character": "מקהלה"
+    },
+    {
+      "personName": "שרון כהן",
+      "personS": "שרון כהן",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 27,
+      "character": "ניהול מוזיקלי"
+    }
+  ],
+  "entryAuthors": [
+    "ברק חננאל"
+  ],
+  "originalTitle": "The Lorax",
+  "runtimeMinutes": 86,
+  "ishimKeys": [
+    "מבוסס על ספר"
+  ]
+}
