@@ -1,0 +1,131 @@
+{
+  "title": "בגדי המלך החדשים",
+  "year": 2004,
+  "kind": "film_dubbed_foreign",
+  "kindLabel": "סרט זר מדובב",
+  "summary": "מלך שאימו שונאת שהוא הורס את הבגדים מחליט שיתפרו לו בגדים חדשים, אלא שנוכלים מנצלים להתעלל בו",
+  "genres": [
+    "דרמה",
+    "מוזיקלי",
+    "מתח",
+    "פנטזיה"
+  ],
+  "credits": [
+    {
+      "personName": "הדס מוזס",
+      "personS": "הדס מוזס",
+      "role": "dub_director",
+      "heading": "בימוי דיבוב",
+      "orderIndex": 0
+    },
+    {
+      "personName": "אלי דור חיים",
+      "personS": "אלי דור חיים",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 1,
+      "character": "לואי המלך / לואי הצעיר"
+    },
+    {
+      "personName": "אסתי ברעד פורים",
+      "personS": "אסתי ברעד פורים",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 2,
+      "character": "לואי הילד"
+    },
+    {
+      "personName": "יעל עמית",
+      "personS": "יעל עמית",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 3,
+      "character": "אימו של לואי"
+    },
+    {
+      "personName": "יעל בן ארי",
+      "personS": "יעל בן ארי",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 4,
+      "character": "אנטואנט"
+    },
+    {
+      "personName": "אלברט כהן",
+      "personS": "אלברט כהן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 5,
+      "character": "ראש הממשלה"
+    },
+    {
+      "personName": "יורם יוספסברג",
+      "personS": "יורם יוספסברג",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 6,
+      "character": "סרג' / קולות רקע"
+    },
+    {
+      "personName": "צביקה שוורצברג",
+      "personS": "צביקה שוורצברג",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 7,
+      "character": "מוישה / קולות רקע"
+    },
+    {
+      "personName": "נורית כהן",
+      "personS": "נורית כהן#שחקנית",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 8,
+      "character": "קולות רקע"
+    },
+    {
+      "personName": "הדר שחף-מעיין",
+      "personS": "הדר שחף-מעיין",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 9,
+      "character": "קולות רקע"
+    },
+    {
+      "personName": "יואב יפת",
+      "personS": "יואב יפת",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 10,
+      "character": "מספר / קולות רקע"
+    },
+    {
+      "personName": "שמחה ברבירו",
+      "personS": "שמחה ברבירו",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 11,
+      "character": "קולות רקע"
+    }
+  ],
+  "entryAuthors": [
+    "Bruriya Sofer"
+  ],
+  "runtimeMinutes": 50,
+  "ishimKeys": [
+    "מבוסס על ספר"
+  ],
+  "ishimNotes": [
+    {
+      "heading": "כללי",
+      "items": [
+        "הסרט יצא ב1991"
+      ]
+    },
+    {
+      "heading": "מאחורי הקלעים",
+      "items": [
+        "מבוסס על אחת מאגדות אנדרסן \"בגדי המלך החדשים\""
+      ]
+    }
+  ]
+}

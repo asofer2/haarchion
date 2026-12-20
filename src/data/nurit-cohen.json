@@ -1,0 +1,638 @@
+{
+  "name": "נורית כהן",
+  "s": "נורית כהן#שחקנית",
+  "ishimId": "617",
+  "birthDate": "1939-10-26",
+  "deathDate": "2013-02-14",
+  "keys": [
+    "מדבבים"
+  ],
+  "ishimNotes": [
+    {
+      "heading": "כללי",
+      "items": [
+        "לתשומת לבך: קיים עוד נורית כהן"
+      ]
+    },
+    {
+      "heading": "קשר משפחתי",
+      "items": [
+        "הייתה נשואה למישה נתן (עד למותו)"
+      ]
+    }
+  ],
+  "entryAuthors": [
+    "צבי דובוש",
+    "ברק חננאל"
+  ],
+  "credits": [
+    {
+      "role": "actor",
+      "heading": "שחקנית",
+      "year": 2011,
+      "title": "החיים זה לא הכל",
+      "s": "החיים זה לא הכל",
+      "orderIndex": 0,
+      "character": "בתיה נוימן"
+    },
+    {
+      "role": "actor",
+      "heading": "שחקנית",
+      "year": 2008,
+      "title": "חקירה פנימית",
+      "s": "חקירה פנימית",
+      "orderIndex": 1,
+      "character": "שלומק'ה"
+    },
+    {
+      "role": "actor",
+      "heading": "שחקנית",
+      "year": 2001,
+      "title": "אסקימו לימון החגיגה נמשכת",
+      "s": "אסקימו לימון החגיגה נמשכת",
+      "orderIndex": 2,
+      "character": "גברת פיירמן"
+    },
+    {
+      "role": "actor",
+      "heading": "שחקנית",
+      "year": 1991,
+      "title": "זמן אמת",
+      "s": "זמן אמת",
+      "orderIndex": 3,
+      "character": "קצינת נפגעים"
+    },
+    {
+      "role": "actor",
+      "heading": "שחקנית",
+      "year": 1982,
+      "title": "אדון ליאון",
+      "s": "אדון ליאון",
+      "orderIndex": 4,
+      "character": "אנט מויאל"
+    },
+    {
+      "role": "actor",
+      "heading": "שחקנית",
+      "year": 1981,
+      "title": "מסג'יסט הצמרת",
+      "s": "מסג'יסט הצמרת",
+      "orderIndex": 5,
+      "character": "רוזה"
+    },
+    {
+      "role": "actor",
+      "heading": "שחקנית",
+      "year": 1974,
+      "title": "צ'רלי וחצי",
+      "s": "צ'רלי וחצי",
+      "orderIndex": 6,
+      "character": "יפה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2012,
+      "title": "הלורקס",
+      "s": "הלורקס",
+      "orderIndex": 7,
+      "character": "דודה גריזלדה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2012,
+      "title": "דן מדען",
+      "s": "דן מדען",
+      "orderIndex": 8,
+      "character": "סבתא"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2011,
+      "title": "בואלה וקואלה",
+      "s": "בואלה וקואלה",
+      "orderIndex": 9,
+      "character": "סבתא קואלה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2011,
+      "title": "סיפורו של דולפין",
+      "s": "סיפורו של דולפין",
+      "orderIndex": 10,
+      "character": "גלוריה פורסט"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2011,
+      "title": "נומיאו ויוליה",
+      "s": "נומיאו ויוליה",
+      "orderIndex": 11,
+      "character": "גברת מונטגיו"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2011,
+      "title": "דרושות אמהות במאדים",
+      "s": "דרושות אמהות במאדים",
+      "orderIndex": 12,
+      "character": "מפקחת"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2010,
+      "title": "אגדה עם כנפיים - השומרים של גאהול",
+      "s": "אגדה עם כנפיים - השומרים של גאהול",
+      "orderIndex": 13,
+      "character": "גברת פליטיבר"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2010,
+      "title": "אליס בארץ הפלאות",
+      "s": "אליס בארץ הפלאות#טים ברטון",
+      "orderIndex": 14,
+      "character": "מאלימקון המרמיטה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2010,
+      "title": "הארי ודלי הדינוזאורים",
+      "s": "הארי ודלי הדינוזאורים",
+      "orderIndex": 15,
+      "character": "ננה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2009,
+      "title": "הולי הובי",
+      "s": "הולי הובי",
+      "orderIndex": 16
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2009,
+      "title": "טיטוף",
+      "s": "טיטוף",
+      "orderIndex": 17,
+      "character": "מורה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2009,
+      "title": "קורליין ודלת הקסמים",
+      "s": "קורליין ודלת הקסמים",
+      "orderIndex": 18,
+      "character": "קולות רקע"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2009,
+      "title": "פוניו על הצוק ליד הים",
+      "s": "פוניו על הצוק ליד הים",
+      "orderIndex": 19,
+      "character": "קאיו"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2009,
+      "title": "עיר הגחלת",
+      "s": "עיר הגחלת",
+      "orderIndex": 20,
+      "character": "סבתא מייפליט"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2008,
+      "title": "איגור",
+      "s": "איגור",
+      "orderIndex": 21,
+      "character": "עיוורת בבית היתומים"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2008,
+      "title": "בולט",
+      "s": "בולט",
+      "orderIndex": 22,
+      "character": "קולות רקע"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2008,
+      "title": "לילו וסטיץ'",
+      "s": "לילו וסטיץ'#סדרה",
+      "orderIndex": 23,
+      "character": "גברת האגיסאווה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2007,
+      "title": "שרק השלישי",
+      "s": "שרק השלישי",
+      "orderIndex": 24,
+      "character": "קולות רקע"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2007,
+      "title": "מכושפת",
+      "s": "מכושפת",
+      "orderIndex": 25,
+      "character": "מספרת / קלרה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2006,
+      "title": "ביל הקטן",
+      "s": "ביל הקטן",
+      "orderIndex": 26,
+      "character": "סבתא אליס"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2006,
+      "title": "מפלצת של בית",
+      "s": "מפלצת של בית",
+      "orderIndex": 27,
+      "character": "קונסטנס"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2006,
+      "title": "קובי קובי",
+      "s": "קובי קובי",
+      "orderIndex": 28,
+      "character": "מא"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2006,
+      "title": "הכלב הטרויאני",
+      "s": "הכלב הטרויאני",
+      "orderIndex": 29,
+      "character": "גברת ראש הוועד קממבר"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2006,
+      "title": "החלילן מהמלין",
+      "s": "החלילן מהמלין",
+      "orderIndex": 30,
+      "character": "סבתא"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2006,
+      "title": "היפה והחיה",
+      "s": "היפה והחיה#2006",
+      "orderIndex": 31,
+      "character": "מרי"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2006,
+      "title": "אחי הדוב 2",
+      "s": "אחי הדוב 2",
+      "orderIndex": 32,
+      "character": "אינוקו"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2005,
+      "title": "המסע לעמק החלומות 2 - הרפתקה בעמק הגדול",
+      "s": "המסע לעמק החלומות 2 - הרפתקה בעמק הגדול",
+      "orderIndex": 33,
+      "character": "סבתא של ליטלפוט"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2005,
+      "title": "המסכה חוזרת",
+      "s": "המסכה חוזרת",
+      "orderIndex": 34,
+      "character": "בטי"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2005,
+      "title": "נני מקפי",
+      "s": "נני מקפי",
+      "orderIndex": 35,
+      "character": "גברת בלת'רוויק"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2005,
+      "title": "צ'רלי בממלכת השוקולד",
+      "s": "צ'רלי בממלכת השוקולד",
+      "orderIndex": 36,
+      "character": "סבתא ג'וספין"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2005,
+      "title": "פטורוזיטו והמשימה הגדולה",
+      "s": "פטורוזיטו והמשימה הגדולה",
+      "orderIndex": 37,
+      "character": "צ'אצ'אה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2005,
+      "title": "מרי פופינס",
+      "s": "מרי פופינס",
+      "orderIndex": 38,
+      "character": "גברת בריל"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2004,
+      "title": "בגדי המלך החדשים",
+      "s": "בגדי המלך החדשים",
+      "orderIndex": 39,
+      "character": "קולות רקע"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2004,
+      "title": "הילד שרצה להיות דוב",
+      "s": "הילד שרצה להיות דוב",
+      "orderIndex": 40,
+      "character": "אמא של הדובונית הקטנה / רוח ההר"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2004,
+      "title": "חתול תעלול",
+      "s": "חתול תעלול",
+      "orderIndex": 41,
+      "character": "קולות רקע"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2004,
+      "title": "פיטר פן",
+      "s": "פיטר פן#2004",
+      "orderIndex": 42,
+      "character": "גברת פולסם"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2004,
+      "title": "ג'קי צ'אן",
+      "s": "ג'קי צ'אן",
+      "orderIndex": 43,
+      "character": "אמא של טורו"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2004,
+      "title": "הטרקטור האדום",
+      "s": "הטרקטור האדום",
+      "orderIndex": 44,
+      "character": "ברכה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2004,
+      "title": "טוטלי ספייס",
+      "s": "טוטלי ספייס",
+      "orderIndex": 45,
+      "character": "דמויות אורחות"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2004,
+      "title": "הארי פוטר והאסיר מאזקאבאן",
+      "s": "הארי פוטר והאסיר מאזקאבאן",
+      "orderIndex": 46,
+      "character": "מארג' דרסלי"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2003,
+      "title": "המסע המופלא",
+      "s": "המסע המופלא",
+      "orderIndex": 47,
+      "character": "יובאבה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2002,
+      "title": "בחווה של דוד משה",
+      "s": "בחווה של דוד משה",
+      "orderIndex": 48,
+      "character": "מו מו הפרה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2002,
+      "title": "הגיבן מנוטרדאם 2 - זהו סוד הפעמון",
+      "s": "הגיבן מנוטרדאם 2 - זהו סוד הפעמון",
+      "orderIndex": 49,
+      "character": "לה ווארן"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2002,
+      "title": "היפה והחיה 3 - עולמה הקסום של בל",
+      "s": "היפה והחיה 3 - עולמה הקסום של בל",
+      "orderIndex": 50,
+      "character": "נברשת"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2001,
+      "title": "חבורת הדחפורים",
+      "s": "חבורת הדחפורים",
+      "orderIndex": 51,
+      "character": "טונה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2001,
+      "title": "באטמן - הדור הבא",
+      "s": "באטמן - הדור הבא",
+      "orderIndex": 52,
+      "character": "המפקחת גורדון"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2001,
+      "title": "הבית של גלוריה",
+      "s": "הבית של גלוריה",
+      "orderIndex": 53
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2001,
+      "title": "אטלנטיס - האימפריה האבודה",
+      "s": "אטלנטיס - האימפריה האבודה",
+      "orderIndex": 54,
+      "character": "וילהלמינה ברתה פאקארד"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2000,
+      "title": "מרד התרנגולים",
+      "s": "מרד התרנגולים",
+      "orderIndex": 55,
+      "character": "באנטי"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 2000,
+      "title": "באטמן הדור הבא - שובו של הג'וקר",
+      "s": "באטמן הדור הבא - שובו של הג'וקר",
+      "orderIndex": 56,
+      "character": "המפקחת ברברה גורדון"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 1999,
+      "title": "סטיוארט ליטל",
+      "s": "סטיוארט ליטל",
+      "orderIndex": 57,
+      "character": "אסתל ליטל"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 1999,
+      "title": "גיבורי התנ\"ך הגדולים",
+      "s": "גיבורי התנ\"ך הגדולים",
+      "orderIndex": 58
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 1999,
+      "title": "בילבי",
+      "s": "בילבי#1999",
+      "orderIndex": 59,
+      "character": "דודה מטילדה / דמויות שונות"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 1998,
+      "title": "מולאן",
+      "s": "מולאן#1998",
+      "orderIndex": 60,
+      "character": "שדכנית"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 1997,
+      "title": "הדב רופרט",
+      "s": "הדב רופרט",
+      "orderIndex": 61
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 1992,
+      "title": "רובין הוד",
+      "s": "רובין הוד#דיסני",
+      "orderIndex": 62,
+      "character": "ליידי קלאק"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 1990,
+      "title": "קטעים עם מיקי והחבר'ה",
+      "s": "קטעים עם מיקי והחבר'ה",
+      "orderIndex": 63,
+      "character": "דמויות שונות"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 1989,
+      "title": "כח המחץ",
+      "s": "כח המחץ#1988",
+      "orderIndex": 64,
+      "character": "הברונית"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 1989,
+      "title": "היפהפייה והיחפן",
+      "s": "היפהפייה והיחפן",
+      "orderIndex": 65,
+      "character": "דודה שרה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 1989,
+      "title": "דמבו הפיל המעופף",
+      "s": "דמבו הפיל המעופף",
+      "orderIndex": 66,
+      "character": "גידי הפילה"
+    },
+    {
+      "role": "dubber",
+      "heading": "מדבבת",
+      "year": 1984,
+      "title": "הלב",
+      "s": "הלב",
+      "orderIndex": 67,
+      "character": "דודה קטלינה / קונצ'טה"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "title": "דמבו הפיל המעופף",
+  "year": 1989,
+  "kind": "film_dubbed_foreign",
+  "kindLabel": "סרט זר מדובב",
+  "summary": "לאחר שאוזניו הגדולות גרמו לאחרים ללעוג לו מחליט פיל קרקס צעיר לממש את הפוטנציאל שלו בסיוע חברו העכבר",
+  "genres": [
+    "אנימציה",
+    "דרמה",
+    "ילדים",
+    "מדובב - זר",
+    "מוזיקלי",
+    "קומדיה"
+  ],
+  "credits": [
+    {
+      "personName": "שפרירה זכאי",
+      "personS": "שפרירה זכאי",
+      "role": "dub_director",
+      "heading": "בימוי דיבוב",
+      "orderIndex": 0
+    },
+    {
+      "personName": "שפרירה זכאי",
+      "personS": "שפרירה זכאי",
+      "role": "producer",
+      "heading": "הפקת דיבוב",
+      "orderIndex": 1
+    },
+    {
+      "personName": "אבי חדש",
+      "personS": "אבי חדש",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 2,
+      "character": "טימוטי העכבר"
+    },
+    {
+      "personName": "שפרירה זכאי",
+      "personS": "שפרירה זכאי",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 3,
+      "character": "גברת ג'מבו / הפילה המנהיגה"
+    },
+    {
+      "personName": "רותי הולצמן",
+      "personS": "רותי הולצמן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 4,
+      "character": "פריסי הפילה / גברת חסידה"
+    },
+    {
+      "personName": "נורית כהן",
+      "personS": "נורית כהן#שחקנית",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 5,
+      "character": "גידי הפילה"
+    },
+    {
+      "personName": "ליליאן ברטו",
+      "personS": "ליליאן ברטו",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 6,
+      "character": "פידג'יטי הפילה"
+    },
+    {
+      "personName": "אריה מוסקונה",
+      "personS": "אריה מוסקונה",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 7,
+      "character": "ג'ים העורב / קייסי ג'וניור הקטר / קריינות"
+    },
+    {
+      "personName": "שמעון כהן",
+      "personS": "שמעון כהן#שחקן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 8,
+      "character": "מנהל הקרקס / עורב קטן / דמויות שונות"
+    },
+    {
+      "personName": "עמי מנדלמן",
+      "personS": "עמי מנדלמן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 9,
+      "character": "עורב שמן / ג'ו / דמויות שונות"
+    },
+    {
+      "personName": "יובל דור",
+      "personS": "יובל דור",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 10,
+      "character": "עורב עם כובע / דמויות שונות"
+    },
+    {
+      "personName": "שלומי בן עמי",
+      "personS": "שלומי בן עמי",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 11,
+      "character": "עורב קפדן"
+    },
+    {
+      "personName": "עמי מנדלמן",
+      "personS": "עמי מנדלמן",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 12,
+      "character": "שירה"
+    },
+    {
+      "personName": "יובל דור",
+      "personS": "יובל דור",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 13,
+      "character": "שירה"
+    },
+    {
+      "personName": "סימה עמיאל",
+      "personS": "סימה עמיאל",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 14,
+      "character": "שירה"
+    }
+  ],
+  "entryAuthors": [
+    "Nir Bassan",
+    "ברק חננאל"
+  ],
+  "originalTitle": "Dumbo",
+  "runtimeMinutes": 64,
+  "ishimNotes": [
+    {
+      "heading": "טריוויה לא מעניינת",
+      "items": [
+        "הסרט נוצר ב-1941 והוא בסה\"כ הסרט הרביעי שנוצר ע\"י חברת דיסני"
+      ]
+    }
+  ]
+}

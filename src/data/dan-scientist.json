@@ -1,0 +1,152 @@
+{
+  "title": "דן מדען",
+  "year": 2009,
+  "kind": "series_dubbed_foreign",
+  "kindLabel": "סדרת טלוויזיה זרה מדובבת",
+  "summary": "דן מדען, הילד הכי מגניב בגן, לומד כל יום דברים חדשים בעזרת שירים ומשחקים",
+  "genres": [
+    "אנימציה",
+    "ילדים",
+    "מדובב - זר"
+  ],
+  "credits": [
+    {
+      "personName": "אלן אזגי",
+      "personS": "אלן אזגי",
+      "role": "dub_director",
+      "heading": "בימוי דיבוב",
+      "orderIndex": 0
+    },
+    {
+      "personName": "מיכל בשירי",
+      "personS": "מיכל בשירי",
+      "role": "producer",
+      "heading": "הפקת דיבוב",
+      "orderIndex": 1,
+      "year": 2009
+    },
+    {
+      "personName": "יעל אללוף",
+      "personS": "יעל אללוף",
+      "role": "producer",
+      "heading": "הפקת דיבוב",
+      "orderIndex": 2,
+      "year": 2012
+    },
+    {
+      "personName": "מיכאל עינב",
+      "personS": "מיכאל עינב",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 3,
+      "character": "דן"
+    },
+    {
+      "personName": "עפרון אטקין",
+      "personS": "עפרון אטקין",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 4,
+      "character": "אבא",
+      "year": 2009
+    },
+    {
+      "personName": "דדי זהר",
+      "personS": "דדי זהר",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 5,
+      "character": "אבא",
+      "year": 2012
+    },
+    {
+      "personName": "נורית בנאי קורן",
+      "personS": "נורית בנאי קורן",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 6,
+      "character": "אמא"
+    },
+    {
+      "personName": "ענבל שכנר",
+      "personS": "ענבל שכנר",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 7,
+      "character": "דניאלה"
+    },
+    {
+      "personName": "אלונה אלכסנדר",
+      "personS": "אלונה אלכסנדר",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 8,
+      "character": "מאיה"
+    },
+    {
+      "personName": "עמית יוסוביץ'",
+      "personS": "עמית יוסוביץ'",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 9,
+      "character": "גלעד"
+    },
+    {
+      "personName": "ליאת אחירון",
+      "personS": "ליאת אחירון",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 10,
+      "character": "המורה סוזי"
+    },
+    {
+      "personName": "נורית כהן",
+      "personS": "נורית כהן#שחקנית",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 11,
+      "character": "סבתא"
+    },
+    {
+      "personName": "אלן אזגי",
+      "personS": "אלן אזגי",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 12,
+      "character": "דמויות שונות"
+    },
+    {
+      "personName": "אורנה כץ",
+      "personS": "אורנה כץ",
+      "role": "dubber",
+      "heading": "מדבבים",
+      "orderIndex": 13,
+      "character": "דמויות שונות",
+      "year": 2012
+    },
+    {
+      "personName": "ליאת אחירון",
+      "personS": "ליאת אחירון",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 14,
+      "character": "שירה (ביצוע)"
+    },
+    {
+      "personName": "אלן אזגי",
+      "personS": "אלן אזגי",
+      "role": "singer",
+      "heading": "מוזיקה",
+      "orderIndex": 15,
+      "character": "שירה (ביצוע)"
+    }
+  ],
+  "entryAuthors": [
+    "Michael Einav",
+    "ברק חננאל",
+    "תמיר סופר"
+  ],
+  "endYear": 2012,
+  "runtimeMinutes": 30,
+  "channel": "לוגי"
+}

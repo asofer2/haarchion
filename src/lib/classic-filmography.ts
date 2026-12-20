@@ -1,6 +1,7 @@
 import "server-only";
 
 import archiveJson from "@/data/ishim-archive.json";
+import nuritCohenJson from "@/data/nurit-cohen.json";
 import { canonicalPersonName } from "@/lib/aliases";
 import { normalizePersonName } from "@/lib/dedupe";
 import { findById, slugify } from "@/lib/ids";
@@ -302,11 +303,32 @@ export function classicFilmography(rawId: string): {
     return { person: existing!, credits: [], productions: [] };
   }
 
-  const person = toPerson(src, existing);
+  const isNuritCohen = src.s === "נורית כהן#שחקנית";
+  const filmographySrc: IshimPerson = isNuritCohen
+    ? {
+        ...src,
+        credits: nuritCohenJson.credits as IshimCredit[],
+        trivia: [
+          "לתשומת לבך: קיים עוד נורית כהן",
+          "הייתה נשואה למישה נתן (עד למותו)",
+        ],
+        keys: nuritCohenJson.keys,
+        birthDate: nuritCohenJson.birthDate,
+        deathDate: nuritCohenJson.deathDate,
+      }
+    : src;
+
+  const person = toPerson(filmographySrc, existing);
+  if (isNuritCohen) {
+    person.ishimNotes = nuritCohenJson.ishimNotes;
+    person.entryAuthors = nuritCohenJson.entryAuthors;
+    person.sourceUrl =
+      "https://web.archive.org/web/20210506002635/https://www.ishim.co.il/p.php?s=%D7%A0%D7%95%D7%A8%D7%99%D7%AA+%D7%9B%D7%94%D7%9F%23%D7%A9%D7%97%D7%A7%D7%A0%D7%99%D7%AA";
+  }
   const productions: Production[] = [];
   const seen = new Set<string>();
   const credits: Credit[] = [];
-  for (const credit of src.credits || []) {
+  for (const credit of filmographySrc.credits || []) {
     const title = credit.title?.trim();
     if (!title) continue;
     const fixed = adjustClassicIshimCredit(person.name, credit);
