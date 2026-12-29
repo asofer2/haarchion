@@ -71,6 +71,7 @@ import { applyIshimRoshGadol } from "./seed-ishim-ht-rash-gadol";
 import { applyIshimGeorgeAndMiki } from "./seed-ishim-george-miki";
 import { applyIshimBnotHazahav } from "./seed-ishim-bnot-hazahav";
 import { applyIshimNuritCohenPages } from "./seed-ishim-nurit-cohen-pages";
+import { applyIshimHopDec29Pages } from "./seed-ishim-ht-dec29-pages";
 
 /** ערכי אישים/הפקות שלא בארכיון הגדול — מיושמים אחרי applyIshimArchive */
 export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
@@ -84,7 +85,8 @@ export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
       },
     ])
   );
-  const patched = applyIshimNuritCohenPages(
+  const patched = applyIshimHopDec29Pages(
+  applyIshimNuritCohenPages(
   applyIshimPeterPan1990(
   applyIshimRoshGadol(
   applyIshimWishForestDubberOrder(
@@ -202,6 +204,7 @@ export function applyIshimPersonPatches(data: ArchiveData): ArchiveData {
   )
       )
     )
+  )
   )
   )
   )
