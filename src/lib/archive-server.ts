@@ -18,6 +18,25 @@ function hydrateFromFirestore(cloud: ArchiveData): ArchiveData {
 export const ARCHIVE_CACHE_TAG = "archive";
 export const ARCHIVE_REVALIDATE_SECONDS = 3600;
 
+/** Per-collection Firestore read budget; a stuck read must not eat maxDuration. */
+const FIRESTORE_READ_TIMEOUT_MS = 9_000;
+/** After a failed refresh, wait this long before retrying in the background. */
+const REFRESH_RETRY_MS = 60_000;
+
+function withTimeout<T>(promise: Promise<T>, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      reject(
+        new Error(
+          `Firestore ${label} read timed out after ${FIRESTORE_READ_TIMEOUT_MS}ms`
+        )
+      );
+    }, FIRESTORE_READ_TIMEOUT_MS);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
 function isModerationContribution(
   c: Contribution & { isChangeRequest?: boolean }
 ): boolean {
@@ -30,10 +49,10 @@ async function readArchiveViaAdmin(): Promise<ArchiveData | null> {
 
   const [peopleSnap, productionsSnap, creditsSnap, contributionsSnap] =
     await Promise.all([
-      db.collection("people").get(),
-      db.collection("productions").get(),
-      db.collection("credits").get(),
-      db.collection("contributions").get(),
+      withTimeout(db.collection("people").get(), "people"),
+      withTimeout(db.collection("productions").get(), "productions"),
+      withTimeout(db.collection("credits").get(), "credits"),
+      withTimeout(db.collection("contributions").get(), "contributions"),
     ]);
 
   return hydrateFromFirestore({
@@ -52,10 +71,10 @@ async function readArchiveViaClientSdk(): Promise<ArchiveData> {
 
   const [peopleSnap, productionsSnap, creditsSnap, contributionsSnap] =
     await Promise.all([
-      getDocs(collection(db, "people")),
-      getDocs(collection(db, "productions")),
-      getDocs(collection(db, "credits")),
-      getDocs(collection(db, "contributions")),
+      withTimeout(getDocs(collection(db, "people")), "people"),
+      withTimeout(getDocs(collection(db, "productions")), "productions"),
+      withTimeout(getDocs(collection(db, "credits")), "credits"),
+      withTimeout(getDocs(collection(db, "contributions")), "contributions"),
     ]);
 
   return hydrateFromFirestore({
@@ -68,8 +87,13 @@ async function readArchiveViaClientSdk(): Promise<ArchiveData> {
   });
 }
 
-/** Uncached Firestore archive read (Admin SDK preferred, public client SDK fallback). */
-export async function readFirestoreArchiveServer(): Promise<ArchiveData> {
+/**
+ * Uncached Firestore archive read (Admin SDK preferred, public client SDK
+ * fallback). Returns null when Firestore is configured but every read
+ * failed or timed out, so callers can keep a stale copy instead of
+ * downgrading to the seed.
+ */
+async function readFirestoreArchiveOrNull(): Promise<ArchiveData | null> {
   if (!isFirebaseConfigured()) {
     return fullSeedArchive();
   }
@@ -84,9 +108,14 @@ export async function readFirestoreArchiveServer(): Promise<ArchiveData> {
   try {
     return await readArchiveViaClientSdk();
   } catch (error) {
-    console.warn("Client SDK archive read failed — using full seed", error);
-    return fullSeedArchive();
+    console.warn("Client SDK archive read failed", error);
+    return null;
   }
+}
+
+/** Uncached Firestore archive read, falling back to the full seed. */
+export async function readFirestoreArchiveServer(): Promise<ArchiveData> {
+  return (await readFirestoreArchiveOrNull()) ?? fullSeedArchive();
 }
 
 /**
@@ -95,18 +124,59 @@ export async function readFirestoreArchiveServer(): Promise<ArchiveData> {
  * search with only the small seed (so «כנפי הרעם» was missing).
  */
 let memoryArchive: { at: number; data: ArchiveData } | null = null;
+/** Singleflight: at most one full catalog load per process at a time. */
+let archiveLoadPromise: Promise<ArchiveData> | null = null;
+let lastRefreshFailureAt = 0;
+
+function loadArchive(): Promise<ArchiveData> {
+  if (archiveLoadPromise) return archiveLoadPromise;
+
+  const promise = (async (): Promise<ArchiveData> => {
+    const data = await readFirestoreArchiveOrNull();
+    if (data) {
+      memoryArchive = { at: Date.now(), data };
+      return data;
+    }
+    // Firestore failed/timed out: keep serving the stale copy if we have
+    // one; on a cold instance fall back to the seed, but mark it nearly
+    // stale so a background refresh retries soon instead of in an hour.
+    lastRefreshFailureAt = Date.now();
+    if (memoryArchive) return memoryArchive.data;
+    const seed = fullSeedArchive();
+    memoryArchive = {
+      at: Date.now() - ARCHIVE_REVALIDATE_SECONDS * 1000 + REFRESH_RETRY_MS,
+      data: seed,
+    };
+    return seed;
+  })();
+
+  archiveLoadPromise = promise;
+  void promise
+    .catch(() => undefined)
+    .finally(() => {
+      if (archiveLoadPromise === promise) archiveLoadPromise = null;
+    });
+  return promise;
+}
 
 export async function getCachedFirestoreArchive(): Promise<ArchiveData> {
   const now = Date.now();
-  if (
-    memoryArchive &&
-    now - memoryArchive.at < ARCHIVE_REVALIDATE_SECONDS * 1000
-  ) {
+  if (memoryArchive) {
+    if (now - memoryArchive.at < ARCHIVE_REVALIDATE_SECONDS * 1000) {
+      return memoryArchive.data;
+    }
+    // Stale-while-revalidate: serve the stale copy immediately and refresh
+    // once in the background, instead of blocking a burst of requests on
+    // parallel full-catalog loads (the 31x 504 pattern).
+    if (now - lastRefreshFailureAt >= REFRESH_RETRY_MS) {
+      void loadArchive().catch((error) => {
+        console.warn("Background archive refresh failed", error);
+      });
+    }
     return memoryArchive.data;
   }
-  const data = await readFirestoreArchiveServer();
-  memoryArchive = { at: now, data };
-  return data;
+  // Cold instance: concurrent requests share the single load.
+  return loadArchive();
 }
 
 /** One person's classic Ishim roles.

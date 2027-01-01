@@ -74,6 +74,7 @@ function SearchPageInner() {
   useEffect(() => {
     const term = q.trim();
     let cancelled = false;
+    const controller = new AbortController();
     const timer = window.setTimeout(() => {
       if (term.length < 2) {
         setCloud({ people: [], productions: [] });
@@ -95,6 +96,7 @@ function SearchPageInner() {
         });
       void fetch(`/api/search?q=${encodeURIComponent(term)}`, {
         headers: { Accept: "application/json" },
+        signal: controller.signal,
       })
         .then(async (res) => {
           if (!res.ok) return { people: [], productions: [] };
@@ -117,6 +119,7 @@ function SearchPageInner() {
     }, term.length < 2 ? 0 : 300);
     return () => {
       cancelled = true;
+      controller.abort();
       window.clearTimeout(timer);
     };
   }, [q]);
