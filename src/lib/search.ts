@@ -53,9 +53,50 @@ export function normalizeSearchText(value: string): string {
     .toLowerCase();
 }
 
-function blobMatches(blob: string, term: string): boolean {
-  if (!term) return false;
-  return normalizeSearchText(blob).includes(term);
+/**
+ * Prebuilt search index for one archive snapshot: normalized text blobs
+ * computed once when the archive is first searched, instead of rebuilding
+ * and re-normalizing every person's/production's blob on every query
+ * (the main CPU cost of /api/search on the ~40MB catalog).
+ * Keyed by the archive object itself, so a refreshed catalog (new object)
+ * gets a fresh index and the old one is garbage-collected with it.
+ */
+type SearchIndex = {
+  personById: Map<string, Person>;
+  productionById: Map<string, Production>;
+  /** Normalized blob per person, parallel to data.people. */
+  personBlobs: string[];
+  /** Normalized blob per production, parallel to data.productions. */
+  productionBlobs: string[];
+  /** Normalized character names from credits, with their entity ids. */
+  creditCharacters: { name: string; personId: string; productionId: string }[];
+};
+
+const searchIndexCache = new WeakMap<ArchiveData, SearchIndex>();
+
+function getSearchIndex(data: ArchiveData): SearchIndex {
+  const cached = searchIndexCache.get(data);
+  if (cached) return cached;
+
+  const index: SearchIndex = {
+    personById: new Map(data.people.map((p) => [p.id, p])),
+    productionById: new Map(data.productions.map((p) => [p.id, p])),
+    personBlobs: data.people.map((person) =>
+      normalizeSearchText(personSearchBlob(person))
+    ),
+    productionBlobs: data.productions.map((production) =>
+      normalizeSearchText(productionSearchBlob(production))
+    ),
+    creditCharacters: data.credits
+      .filter((credit) => credit.characterName)
+      .map((credit) => ({
+        name: normalizeSearchText(credit.characterName as string),
+        personId: credit.personId,
+        productionId: credit.productionId,
+      })),
+  };
+  searchIndexCache.set(data, index);
+  return index;
 }
 
 export function isSeriesProduction(p: Production): boolean {
@@ -129,29 +170,27 @@ export function searchArchive(data: ArchiveData, query: string): SearchResults {
   };
   if (!term) return empty;
 
-  const personById = new Map(data.people.map((p) => [p.id, p]));
-  const productionById = new Map(data.productions.map((p) => [p.id, p]));
+  const index = getSearchIndex(data);
+  const { personById, productionById } = index;
 
   const matchedPeople = new Set<string>();
   const matchedProductions = new Set<string>();
 
-  for (const person of data.people) {
-    if (blobMatches(personSearchBlob(person), term)) {
-      matchedPeople.add(person.id);
+  for (let i = 0; i < data.people.length; i++) {
+    if (index.personBlobs[i].includes(term)) {
+      matchedPeople.add(data.people[i].id);
     }
   }
 
-  for (const production of data.productions) {
-    if (blobMatches(productionSearchBlob(production), term)) {
-      matchedProductions.add(production.id);
+  for (let i = 0; i < data.productions.length; i++) {
+    if (index.productionBlobs[i].includes(term)) {
+      matchedProductions.add(data.productions[i].id);
     }
   }
 
   // קרדיטים: שם דמות — מושך גם את האישיות וגם את ההפקה
-  for (const credit of data.credits) {
-    if (!credit.characterName || !blobMatches(credit.characterName, term)) {
-      continue;
-    }
+  for (const credit of index.creditCharacters) {
+    if (!credit.name.includes(term)) continue;
     if (personById.has(credit.personId)) matchedPeople.add(credit.personId);
     if (productionById.has(credit.productionId)) {
       matchedProductions.add(credit.productionId);
