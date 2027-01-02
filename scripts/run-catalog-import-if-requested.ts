@@ -4,7 +4,10 @@
  *
  * Does not print FIREBASE_SERVICE_ACCOUNT_JSON.
  */
-import { inspectServiceAccountJson } from "../src/lib/service-account-status";
+import {
+  describeServiceAccountJsonShape,
+  inspectServiceAccountJson,
+} from "../src/lib/service-account-status";
 import { runPublishedCatalogImport } from "../src/lib/import-published-catalog";
 
 async function main() {
@@ -22,6 +25,7 @@ async function main() {
         present: credential.present,
         valid: credential.valid,
         reason: credential.reason,
+        shape: describeServiceAccountJsonShape(),
       },
     })
   );

@@ -18,9 +18,23 @@ function parseServiceAccount(): ServiceAccount | null {
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
   if (!raw) return null;
   try {
-    const parsed = JSON.parse(raw) as ServiceAccount & {
+    let json = raw;
+    if (
+      (json.startsWith("'") && json.endsWith("'")) ||
+      (json.startsWith('"') && json.endsWith('"') && !json.startsWith('{"'))
+    ) {
+      json = json.slice(1, -1).trim();
+    }
+    if (!json.startsWith("{")) {
+      const decoded = Buffer.from(json, "base64").toString("utf8").trim();
+      if (decoded.startsWith("{")) json = decoded;
+    }
+    let parsed = JSON.parse(json) as ServiceAccount & {
       private_key?: string;
     };
+    if (typeof parsed === "string") {
+      parsed = JSON.parse(parsed) as ServiceAccount & { private_key?: string };
+    }
     if (typeof parsed.private_key === "string") {
       parsed.private_key = parsed.private_key.replace(/\\n/g, "\n");
     }

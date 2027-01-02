@@ -12,20 +12,42 @@ export type ServiceAccountStatus = {
     | "not_service_account_json";
 };
 
+function unwrapServiceAccountJson(raw: string): string {
+  let value = raw.trim();
+  if (
+    (value.startsWith("'") && value.endsWith("'")) ||
+    (value.startsWith('"') && value.endsWith('"') && !value.startsWith('{"'))
+  ) {
+    value = value.slice(1, -1).trim();
+  }
+  if (value.startsWith("{")) return value;
+  try {
+    const decoded = Buffer.from(value, "base64").toString("utf8").trim();
+    if (decoded.startsWith("{")) return decoded;
+  } catch {
+    // Keep the original value; callers only learn that parsing failed.
+  }
+  return value;
+}
+
 export function inspectServiceAccountJson(
   raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON
 ): ServiceAccountStatus {
-  const value = raw?.trim() || "";
-  if (!value) {
+  const original = raw?.trim() || "";
+  if (!original) {
     return { present: false, valid: false, reason: "missing" };
   }
-  if (value === "[SENSITIVE]" || value === "SENSITIVE") {
+  if (original === "[SENSITIVE]" || original === "SENSITIVE") {
     return { present: true, valid: false, reason: "placeholder" };
   }
 
+  const value = unwrapServiceAccountJson(original);
   let parsed: unknown;
   try {
     parsed = JSON.parse(value);
+    if (typeof parsed === "string") {
+      parsed = JSON.parse(parsed);
+    }
   } catch {
     return { present: true, valid: false, reason: "not_json" };
   }
@@ -53,5 +75,21 @@ export function inspectServiceAccountJson(
     present: true,
     valid,
     reason: valid ? "ok" : "not_service_account_json",
+  };
+}
+
+/** Shape-only diagnostics. Never includes secret contents. */
+export function describeServiceAccountJsonShape(
+  raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON
+): Record<string, boolean | number | string> {
+  const value = raw ?? "";
+  const trimmed = value.trim();
+  return {
+    length: trimmed.length,
+    startsWithBrace: trimmed.startsWith("{"),
+    startsWithQuote: trimmed.startsWith('"') || trimmed.startsWith("'"),
+    looksBase64: /^[A-Za-z0-9+/=\s]+$/.test(trimmed) && trimmed.length > 80,
+    hasEscapedNewline: trimmed.includes("\\n"),
+    hasActualNewline: value.includes("\n"),
   };
 }
