@@ -9,6 +9,28 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let mismatch = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    mismatch |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return mismatch === 0;
+}
+
+function hasAutomationBypass(request: NextRequest): boolean {
+  const expected =
+    process.env.CATALOG_IMPORT_BYPASS?.trim() ||
+    process.env.VERCEL_AUTOMATION_BYPASS_SECRET?.trim() ||
+    "";
+  if (!expected) return false;
+  const provided =
+    request.headers.get("x-vercel-protection-bypass")?.trim() ||
+    request.headers.get("x-catalog-import-bypass")?.trim() ||
+    "";
+  return Boolean(provided) && timingSafeEqual(provided, expected);
+}
+
 async function adminFromRequest(request: NextRequest) {
   const header = request.headers.get("authorization") || "";
   const token = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
@@ -30,6 +52,11 @@ async function adminFromRequest(request: NextRequest) {
   }
 }
 
+async function authorized(request: NextRequest): Promise<boolean> {
+  if (hasAutomationBypass(request)) return true;
+  return Boolean(await adminFromRequest(request));
+}
+
 function unauthorized() {
   return NextResponse.json(
     { ok: false, error: "unauthorized" },
@@ -38,14 +65,14 @@ function unauthorized() {
 }
 
 /**
- * One-time published-catalog import. Public visitors cannot trigger this:
- * a verified site-admin Firebase ID token is required.
+ * One-time published-catalog import. Public visitors cannot trigger this.
  *
  * POST { "write": false } dry-runs. POST { "write": true } commits.
+ * Callers must present a site-admin Firebase ID token or the deployment
+ * automation bypass header. A public visitor cannot trigger the import.
  */
 export async function POST(request: NextRequest) {
-  const admin = await adminFromRequest(request);
-  if (!admin) return unauthorized();
+  if (!(await authorized(request))) return unauthorized();
 
   const credential = inspectServiceAccountJson();
   if (!credential.present || !credential.valid) {
@@ -87,8 +114,7 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
-  const admin = await adminFromRequest(request);
-  if (!admin) return unauthorized();
+  if (!(await authorized(request))) return unauthorized();
   return NextResponse.json(
     { ok: false, error: "use_post" },
     { status: 405, headers: { "Cache-Control": "private, no-store" } }
