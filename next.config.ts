@@ -11,6 +11,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/api/search": ["./public/search-index.json"],
+  },
   async redirects() {
     return [{ source: "/admin", destination: "/ishur", permanent: false }];
   },

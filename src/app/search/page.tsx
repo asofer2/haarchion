@@ -4,14 +4,15 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PersonCard } from "@/components/PersonCard";
 import { ProductionCard } from "@/components/ProductionCard";
-import { useArchive } from "@/hooks/useArchive";
 import { searchCloudCatalog } from "@/lib/data";
 import {
+  isCatalogSearchIndex,
   mergeCloudSearch,
   SEARCH_SCOPE_LABELS,
   SEARCH_SCOPE_LIST,
-  searchArchive,
+  searchCatalogIndex,
   searchResultCount,
+  type CatalogSearchIndex,
   type SearchResults,
   type SearchScope,
 } from "@/lib/search";
@@ -23,6 +24,32 @@ const EMPTY: SearchResults = {
   films: [],
   productions: [],
 };
+
+let indexCache: CatalogSearchIndex | null = null;
+let indexPromise: Promise<CatalogSearchIndex> | null = null;
+
+function loadSearchIndex(): Promise<CatalogSearchIndex> {
+  if (indexCache) return Promise.resolve(indexCache);
+  if (!indexPromise) {
+    indexPromise = fetch("/search-index.json", {
+      headers: { Accept: "application/json" },
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error("search_index_unavailable");
+        const json: unknown = await res.json();
+        if (!isCatalogSearchIndex(json)) {
+          throw new Error("search_index_invalid");
+        }
+        indexCache = json;
+        return json;
+      })
+      .catch((error) => {
+        indexPromise = null;
+        throw error;
+      });
+  }
+  return indexPromise;
+}
 
 function scopedResults(
   all: SearchResults,
@@ -56,37 +83,42 @@ export default function SearchPage() {
 }
 
 function SearchPageInner() {
-  const { data, loading, error } = useArchive();
   const searchParams = useSearchParams();
   const [q, setQ] = useState(searchParams.get("q") || "");
   const [scope, setScope] = useState<SearchScope>("all");
+  const [index, setIndex] = useState<CatalogSearchIndex | null>(indexCache);
+  const [indexError, setIndexError] = useState<string | null>(null);
   const [cloud, setCloud] = useState<{
     people: Person[];
     productions: Production[];
   }>({ people: [], productions: [] });
-  const [catalog, setCatalog] = useState<{
-    people: Person[];
-    productions: Production[];
-  }>({ people: [], productions: [] });
   const [cloudPending, setCloudPending] = useState(false);
-  const [catalogPending, setCatalogPending] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadSearchIndex()
+      .then((loaded) => {
+        if (!cancelled) setIndex(loaded);
+      })
+      .catch(() => {
+        if (!cancelled) setIndexError("לא ניתן לטעון את אינדקס החיפוש");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const term = q.trim();
     let cancelled = false;
-    const controller = new AbortController();
     const timer = window.setTimeout(() => {
       if (term.length < 2) {
         setCloud({ people: [], productions: [] });
-        setCatalog({ people: [], productions: [] });
         setCloudPending(false);
-        setCatalogPending(false);
         return;
       }
       setCloud({ people: [], productions: [] });
-      setCatalog({ people: [], productions: [] });
       setCloudPending(true);
-      setCatalogPending(true);
       void searchCloudCatalog(term)
         .then((found) => {
           if (!cancelled) setCloud(found);
@@ -94,40 +126,17 @@ function SearchPageInner() {
         .finally(() => {
           if (!cancelled) setCloudPending(false);
         });
-      void fetch(`/api/search?q=${encodeURIComponent(term)}`, {
-        headers: { Accept: "application/json" },
-        signal: controller.signal,
-      })
-        .then(async (res) => {
-          if (!res.ok) return { people: [], productions: [] };
-          return (await res.json()) as {
-            people?: Person[];
-            productions?: Production[];
-          };
-        })
-        .then((found) => {
-          if (cancelled) return;
-          setCatalog({
-            people: found.people || [],
-            productions: found.productions || [],
-          });
-        })
-        .catch(() => undefined)
-        .finally(() => {
-          if (!cancelled) setCatalogPending(false);
-        });
     }, term.length < 2 ? 0 : 300);
     return () => {
       cancelled = true;
-      controller.abort();
       window.clearTimeout(timer);
     };
   }, [q]);
 
   const allResults = useMemo(() => {
-    const base = data ? searchArchive(data, q) : EMPTY;
-    return mergeCloudSearch(mergeCloudSearch(base, catalog), cloud);
-  }, [catalog, cloud, data, q]);
+    const base = index ? searchCatalogIndex(index, q) : EMPTY;
+    return mergeCloudSearch(base, cloud);
+  }, [cloud, index, q]);
 
   const results = useMemo(
     () => scopedResults(allResults, scope),
@@ -141,8 +150,7 @@ function SearchPageInner() {
     allResults.productions.length;
   const hasQuery = q.trim().length > 0;
 
-  if (loading && !data) return <p className="notice">טוען…</p>;
-  if (error || !data) return <p className="form-error">{error || "שגיאה"}</p>;
+  if (indexError) return <p className="form-error">{indexError}</p>;
 
   return (
     <>
@@ -188,9 +196,11 @@ function SearchPageInner() {
         })}
       </div>
 
-      {!hasQuery ? (
+      {!index ? (
+        <p className="notice">טוען את אינדקס החיפוש…</p>
+      ) : !hasQuery ? (
         <p className="muted">הקלידו שם, כותרת, ז׳אנר או שם דמות כדי לחפש.</p>
-      ) : total === 0 && (cloudPending || catalogPending) ? (
+      ) : total === 0 && cloudPending ? (
         <p className="muted">מחפש…</p>
       ) : total === 0 ? (
         <p className="muted">לא נמצאו תוצאות ל«{q.trim()}».</p>
