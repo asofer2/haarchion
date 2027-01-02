@@ -61,7 +61,7 @@ export function normalizeSearchText(value: string): string {
  * Keyed by the archive object itself, so a refreshed catalog (new object)
  * gets a fresh index and the old one is garbage-collected with it.
  */
-type SearchIndex = {
+export type SearchIndex = {
   personById: Map<string, Person>;
   productionById: Map<string, Production>;
   /** Normalized blob per person, parallel to data.people. */
@@ -114,7 +114,7 @@ export function isFilmProduction(p: Production): boolean {
   );
 }
 
-function personSearchBlob(person: Person): string {
+export function personSearchBlob(person: Person): string {
   const activities = person.activities || [];
   const activityLabels = activities.map(
     (a: ActivityCategory) => ACTIVITY_LABELS[a] || a
@@ -139,7 +139,7 @@ function personSearchBlob(person: Person): string {
     .join(" ");
 }
 
-function productionSearchBlob(production: Production): string {
+export function productionSearchBlob(production: Production): string {
   return [
     production.title,
     production.originalTitle,
@@ -161,6 +161,20 @@ function productionSearchBlob(production: Production): string {
  * כולל שמות דמויות מקרדיטים.
  */
 export function searchArchive(data: ArchiveData, query: string): SearchResults {
+  return searchIndexedArchive(data, getSearchIndex(data), query);
+}
+
+/**
+ * Same search as searchArchive, but with a caller-supplied index.
+ * Stage 3 uses this on the client with the slim CDN snapshot: the
+ * entities are slimmed down for display, while the normalized blobs
+ * and credit character names come prebuilt from the snapshot.
+ */
+export function searchIndexedArchive(
+  data: ArchiveData,
+  index: SearchIndex,
+  query: string
+): SearchResults {
   const term = normalizeSearchText(query);
   const empty: SearchResults = {
     people: [],
@@ -170,7 +184,6 @@ export function searchArchive(data: ArchiveData, query: string): SearchResults {
   };
   if (!term) return empty;
 
-  const index = getSearchIndex(data);
   const { personById, productionById } = index;
 
   const matchedPeople = new Set<string>();
