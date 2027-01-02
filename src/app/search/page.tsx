@@ -15,7 +15,22 @@ import {
   type SearchResults,
   type SearchScope,
 } from "@/lib/search";
+import {
+  isSearchSnapshotFresh,
+  loadSearchSnapshot,
+  searchSnapshot,
+  type LoadedSearchSnapshot,
+  type SearchSnapshot,
+} from "@/lib/search-snapshot";
 import type { Person, Production } from "@/lib/types";
+
+/**
+ * Stage 3 flag: when NEXT_PUBLIC_SEARCH_INDEX_URL points at the hourly
+ * slim snapshot on Vercel Blob/CDN, search runs locally against it and
+ * /api/search is only a fallback (download failed or snapshot stale).
+ * Unset = previous behavior, every keystroke hits /api/search.
+ */
+const SEARCH_INDEX_URL = process.env.NEXT_PUBLIC_SEARCH_INDEX_URL?.trim();
 
 const EMPTY: SearchResults = {
   people: [],
@@ -70,6 +85,33 @@ function SearchPageInner() {
   }>({ people: [], productions: [] });
   const [cloudPending, setCloudPending] = useState(false);
   const [catalogPending, setCatalogPending] = useState(false);
+  // undefined = still downloading, null = unavailable/stale, use fallback
+  const [snapshot, setSnapshot] = useState<
+    LoadedSearchSnapshot | null | undefined
+  >(SEARCH_INDEX_URL ? undefined : null);
+
+  useEffect(() => {
+    if (!SEARCH_INDEX_URL) return;
+    let cancelled = false;
+    void fetch(SEARCH_INDEX_URL, { headers: { Accept: "application/json" } })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`search index ${res.status}`);
+        return (await res.json()) as SearchSnapshot;
+      })
+      .then((raw) => {
+        if (cancelled) return;
+        const loaded = loadSearchSnapshot(raw);
+        setSnapshot(
+          isSearchSnapshotFresh(loaded.generatedAt) ? loaded : null
+        );
+      })
+      .catch(() => {
+        if (!cancelled) setSnapshot(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const term = q.trim();
@@ -86,7 +128,9 @@ function SearchPageInner() {
       setCloud({ people: [], productions: [] });
       setCatalog({ people: [], productions: [] });
       setCloudPending(true);
-      setCatalogPending(true);
+      // Snapshot search is local; only hit /api/search as fallback once
+      // we know the snapshot is unavailable or stale.
+      setCatalogPending(snapshot === null || snapshot === undefined);
       void searchCloudCatalog(term)
         .then((found) => {
           if (!cancelled) setCloud(found);
@@ -94,6 +138,7 @@ function SearchPageInner() {
         .finally(() => {
           if (!cancelled) setCloudPending(false);
         });
+      if (snapshot !== null) return;
       void fetch(`/api/search?q=${encodeURIComponent(term)}`, {
         headers: { Accept: "application/json" },
         signal: controller.signal,
@@ -122,12 +167,27 @@ function SearchPageInner() {
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [q]);
+  }, [q, snapshot]);
 
   const allResults = useMemo(() => {
     const base = data ? searchArchive(data, q) : EMPTY;
-    return mergeCloudSearch(mergeCloudSearch(base, catalog), cloud);
-  }, [catalog, cloud, data, q]);
+    // Same 40+40 cap and merge order as /api/search, so results and
+    // ordering match the server search this replaces.
+    const fromSnapshot = snapshot
+      ? (() => {
+          const found = searchSnapshot(snapshot, q);
+          return {
+            people: found.people.slice(0, 40),
+            productions: [
+              ...found.films,
+              ...found.series,
+              ...found.productions,
+            ].slice(0, 40),
+          };
+        })()
+      : catalog;
+    return mergeCloudSearch(mergeCloudSearch(base, fromSnapshot), cloud);
+  }, [catalog, cloud, data, q, snapshot]);
 
   const results = useMemo(
     () => scopedResults(allResults, scope),
