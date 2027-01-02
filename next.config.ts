@@ -13,6 +13,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/search": ["./public/search-index.json"],
+    "/api/internal/catalog-import": [
+      "./src/data/**/*",
+      "./src/lib/seed*",
+    ],
   },
   async redirects() {
     return [{ source: "/admin", destination: "/ishur", permanent: false }];
