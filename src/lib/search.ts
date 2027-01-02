@@ -42,6 +42,57 @@ export type SearchResults = {
   productions: Production[];
 };
 
+/** Slim person row stored in the static search index. */
+export type SearchIndexPerson = {
+  id: string;
+  name: string;
+  nameOriginal?: string;
+  nicknames: string[];
+  tags: string[];
+  activities: ActivityCategory[];
+  birthDate?: string;
+  deathDate?: string;
+  imageUrl?: string;
+  ishimClassic?: boolean;
+  createdAt: string;
+  updatedAt: string;
+  /** Normalized search blob. */
+  q: string;
+};
+
+/** Slim production row stored in the static search index. */
+export type SearchIndexProduction = {
+  id: string;
+  title: string;
+  originalTitle?: string;
+  year: number;
+  endYear?: number;
+  kind: ProductionKind;
+  genres: string[];
+  channel?: string;
+  dubbingStudio?: string;
+  imageUrl?: string;
+  ishimClassic?: boolean;
+  createdAt: string;
+  updatedAt: string;
+  /** Normalized search blob. */
+  q: string;
+};
+
+export type SearchIndexCharacter = {
+  n: string;
+  personId: string;
+  productionId: string;
+};
+
+/** Prebuilt catalog search index written to `/search-index.json`. */
+export type CatalogSearchIndex = {
+  v: 1;
+  people: SearchIndexPerson[];
+  productions: SearchIndexProduction[];
+  characters: SearchIndexCharacter[];
+};
+
 /** נרמול טקסט לחיפוש עברי (ניקוד, מקפים, גרשיים) */
 export function normalizeSearchText(value: string): string {
   return value
@@ -114,7 +165,7 @@ export function isFilmProduction(p: Production): boolean {
   );
 }
 
-function personSearchBlob(person: Person): string {
+export function personSearchBlob(person: Person): string {
   const activities = person.activities || [];
   const activityLabels = activities.map(
     (a: ActivityCategory) => ACTIVITY_LABELS[a] || a
@@ -139,7 +190,7 @@ function personSearchBlob(person: Person): string {
     .join(" ");
 }
 
-function productionSearchBlob(production: Production): string {
+export function productionSearchBlob(production: Production): string {
   return [
     production.title,
     production.originalTitle,
@@ -233,6 +284,189 @@ export function searchArchive(data: ArchiveData, query: string): SearchResults {
   productions.sort(byYearThenTitle);
 
   return { people, series, films, productions };
+}
+
+function indexPersonToPerson(person: SearchIndexPerson): Person {
+  return {
+    id: person.id,
+    name: person.name,
+    nameOriginal: person.nameOriginal,
+    nicknames: person.nicknames || [],
+    bio: "",
+    tags: person.tags || [],
+    activities: person.activities || [],
+    birthDate: person.birthDate,
+    deathDate: person.deathDate,
+    imageUrl: person.imageUrl,
+    ishimClassic: person.ishimClassic,
+    createdAt: person.createdAt || "",
+    updatedAt: person.updatedAt || "",
+  };
+}
+
+function indexProductionToProduction(
+  production: SearchIndexProduction
+): Production {
+  return {
+    id: production.id,
+    title: production.title,
+    originalTitle: production.originalTitle,
+    year: production.year,
+    endYear: production.endYear,
+    kind: production.kind,
+    summary: "",
+    genres: production.genres || [],
+    channel: production.channel,
+    dubbingStudio: production.dubbingStudio,
+    imageUrl: production.imageUrl,
+    ishimClassic: production.ishimClassic,
+    createdAt: production.createdAt || "",
+    updatedAt: production.updatedAt || "",
+  };
+}
+
+/** Build the static search index from a full catalog snapshot. */
+export function buildCatalogSearchIndex(data: ArchiveData): CatalogSearchIndex {
+  return {
+    v: 1,
+    people: data.people.map((person) => ({
+      id: person.id,
+      name: person.name,
+      nameOriginal: person.nameOriginal,
+      nicknames: person.nicknames || [],
+      tags: person.tags || [],
+      activities: person.activities || [],
+      birthDate: person.birthDate,
+      deathDate: person.deathDate,
+      imageUrl: person.imageUrl,
+      ishimClassic: person.ishimClassic,
+      createdAt: person.createdAt,
+      updatedAt: person.updatedAt,
+      q: normalizeSearchText(personSearchBlob(person)),
+    })),
+    productions: data.productions.map((production) => ({
+      id: production.id,
+      title: production.title,
+      originalTitle: production.originalTitle,
+      year: production.year,
+      endYear: production.endYear,
+      kind: production.kind,
+      genres: production.genres || [],
+      channel: production.channel,
+      dubbingStudio: production.dubbingStudio,
+      imageUrl: production.imageUrl,
+      ishimClassic: production.ishimClassic,
+      createdAt: production.createdAt,
+      updatedAt: production.updatedAt,
+      q: normalizeSearchText(productionSearchBlob(production)),
+    })),
+    characters: data.credits
+      .filter((credit) => credit.characterName)
+      .map((credit) => ({
+        n: normalizeSearchText(credit.characterName as string),
+        personId: credit.personId,
+        productionId: credit.productionId,
+      })),
+  };
+}
+
+/**
+ * Search a prebuilt catalog index with the same normalize + substring
+ * rules as `searchArchive`, without loading the full archive.
+ */
+export function searchCatalogIndex(
+  index: CatalogSearchIndex,
+  query: string
+): SearchResults {
+  const term = normalizeSearchText(query);
+  const empty: SearchResults = {
+    people: [],
+    series: [],
+    films: [],
+    productions: [],
+  };
+  if (!term) return empty;
+
+  const personById = new Map(index.people.map((person) => [person.id, person]));
+  const productionById = new Map(
+    index.productions.map((production) => [production.id, production])
+  );
+
+  const matchedPeople = new Set<string>();
+  const matchedProductions = new Set<string>();
+
+  for (const person of index.people) {
+    if (person.q.includes(term)) matchedPeople.add(person.id);
+  }
+
+  for (const production of index.productions) {
+    if (production.q.includes(term)) matchedProductions.add(production.id);
+  }
+
+  for (const credit of index.characters) {
+    if (!credit.n.includes(term)) continue;
+    if (personById.has(credit.personId)) matchedPeople.add(credit.personId);
+    if (productionById.has(credit.productionId)) {
+      matchedProductions.add(credit.productionId);
+    }
+  }
+
+  const byYearThenTitle = (a: Production, b: Production) =>
+    b.year - a.year || a.title.localeCompare(b.title, "he");
+
+  const people = index.people
+    .filter((person) => matchedPeople.has(person.id))
+    .map(indexPersonToPerson)
+    .sort((a, b) => a.name.localeCompare(b.name, "he"));
+
+  const series: Production[] = [];
+  const films: Production[] = [];
+  const productions: Production[] = [];
+  const shownIds = new Set<string>();
+
+  const productionForResult = (
+    production: SearchIndexProduction
+  ): Production => {
+    const canonicalId = canonicalProductionId(production.id);
+    if (canonicalId === production.id) {
+      return indexProductionToProduction(production);
+    }
+    const canonical = productionById.get(canonicalId);
+    if (canonical) return indexProductionToProduction(canonical);
+    if (canonicalId === HOODWINKED_2006_ID) {
+      return { ...hoodwinked2006Production() };
+    }
+    return indexProductionToProduction(production);
+  };
+
+  for (const production of index.productions) {
+    if (!matchedProductions.has(production.id)) continue;
+    const shown = productionForResult(production);
+    if (shownIds.has(shown.id)) continue;
+    shownIds.add(shown.id);
+    if (isSeriesProduction(shown)) series.push(shown);
+    else if (isFilmProduction(shown)) films.push(shown);
+    else productions.push(shown);
+  }
+
+  series.sort(byYearThenTitle);
+  films.sort(byYearThenTitle);
+  productions.sort(byYearThenTitle);
+
+  return { people, series, films, productions };
+}
+
+export function isCatalogSearchIndex(
+  value: unknown
+): value is CatalogSearchIndex {
+  if (!value || typeof value !== "object") return false;
+  const index = value as CatalogSearchIndex;
+  return (
+    index.v === 1 &&
+    Array.isArray(index.people) &&
+    Array.isArray(index.productions) &&
+    Array.isArray(index.characters)
+  );
 }
 
 /** Add Firestore hits that the cached catalog snapshot does not contain yet. */

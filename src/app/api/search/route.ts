@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCachedFirestoreArchive } from "@/lib/archive-server";
-import { searchArchive } from "@/lib/search";
+import { loadCatalogSearchIndex } from "@/lib/search-index-server";
+import { searchCatalogIndex } from "@/lib/search";
 import type { Person, Production } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -46,9 +46,8 @@ function slimProduction(production: Production): Production {
 }
 
 /**
- * Search the full catalog on the server.
- * The browser's first copy is the small seed, which does not include
- * classic titles such as כנפי הרעם.
+ * Search the prebuilt catalog index.
+ * Does not load Firestore or the full archive snapshot.
  */
 export async function GET(request: NextRequest) {
   const q = request.nextUrl.searchParams.get("q")?.trim() || "";
@@ -60,8 +59,8 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const data = await getCachedFirestoreArchive();
-    const found = searchArchive(data, q);
+    const index = await loadCatalogSearchIndex();
+    const found = searchCatalogIndex(index, q);
     const productions = [
       ...found.films,
       ...found.series,

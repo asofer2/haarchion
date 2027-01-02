@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# generated catalog search index (built by npm run build:search-index)
+/public/search-index.json
+
 # production
 /build
 
