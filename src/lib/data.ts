@@ -32,13 +32,9 @@ import {
 import { applyIshimHopCast } from "./seed-ishim-hop-cast";
 import { applyIshimPersonPatches } from "./seed-ishim-patches";
 import { applyCatalogFixes } from "./seed-approved-cast";
+import { emptyArchive, liveCatalogFromCloud } from "./live-catalog";
 import { canonicalProductionId } from "./production-aliases";
 import { formatProductionTitle } from "./production-title";
-import {
-  HOODWINKED_2006_ID,
-  hoodwinked2006Production,
-  hoodwinked2006Resolved,
-} from "./seed-ishim-ht-kyph-advmh";
 import {
   defaultCreditRole,
   defaultProductionKind,
@@ -53,9 +49,6 @@ import {
 } from "./types";
 
 export { slugify, findById, resolveRouteId } from "./ids";
-
-/** People created only so the Hoodwinked page can name its cast. */
-const hoodwinkedPeople = new Map<string, Person>();
 
 function productionCreditBelongs(credit: Credit, productionId: string): boolean {
   const canonical = canonicalProductionId(productionId);
@@ -84,20 +77,15 @@ function dedupeProductionCredits(credits: Credit[]): Credit[] {
   return out;
 }
 
-function hoodwinkedCredits(people: Person[]): Credit[] {
-  const resolved = hoodwinked2006Resolved(people);
-  for (const person of resolved.people) hoodwinkedPeople.set(person.id, person);
-  return resolved.credits;
-}
-
-/** Seed row for a public URL, even when a local overlay hid it. */
+/** Live production for a public URL. Seed is not used as a fallback. */
 export function findSeedProduction(
   rawId: string | string[] | undefined
 ): Production | undefined {
   const id = resolveRouteId(rawId);
   const canonical = canonicalProductionId(id);
-  if (canonical === HOODWINKED_2006_ID) return { ...hoodwinked2006Production() };
-  return findById(SEED.productions, canonical) || findById(SEED.productions, id);
+  const live = memoryCache?.data.productions;
+  if (!live) return undefined;
+  return findById(live, canonical) || findById(live, id);
 }
 
 export function creditsForProduction(
@@ -109,33 +97,15 @@ export function creditsForProduction(
       .filter((credit) => productionCreditBelongs(credit, productionId))
       .map((credit) => withCanonicalProduction(credit, productionId))
   );
-  if (fromData.length > 0) return fromData;
-  const fromSeed = dedupeProductionCredits(
-    SEED.credits
-      .filter((credit) => productionCreditBelongs(credit, productionId))
-      .map((credit) => withCanonicalProduction(credit, productionId))
-  );
-  if (fromSeed.length > 0) return fromSeed;
-  if (canonicalProductionId(productionId) === HOODWINKED_2006_ID) {
-    return hoodwinkedCredits(data?.people ?? []);
-  }
-  return [];
+  return fromData;
 }
 
-/** People named on these credits. Archive records override seed when both exist. */
+/** People named on these credits, from the live archive only. */
 export function peopleByIds(ids: Iterable<string>, extra: Person[] = []): Person[] {
   const wanted = new Set(ids);
   const map = new Map<string, Person>();
-  for (const person of SEED.people) {
-    if (wanted.has(person.id)) map.set(person.id, person);
-  }
   for (const person of extra) {
     if (wanted.has(person.id)) map.set(person.id, person);
-  }
-  for (const id of wanted) {
-    if (map.has(id)) continue;
-    const stub = hoodwinkedPeople.get(id);
-    if (stub) map.set(id, stub);
   }
   return [...map.values()];
 }
@@ -190,9 +160,9 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
  */
 const STORAGE_KEY = "haarchion-overlay-v24";
 /** Background cloud sync — keep short so the UI stays responsive */
-const FIRESTORE_LOAD_MS = 20_000;
 /** The full catalog is ~40MB JSON; a 20s cap was dropping it and leaving placeholder roles. */
 const ARCHIVE_API_MS = 120_000;
+const FIRESTORE_LOAD_MS_LIVE = 45_000;
 const CLOUD_SAVE_MS = 20_000;
 let firestoreSyncInFlight = false;
 let archiveSyncToken = 0;
@@ -967,8 +937,8 @@ async function readFirestoreArchive(): Promise<ArchiveData> {
       getDocs(collection(db, "contributions")),
     ]);
 
-  // Always merge onto seed so cloud-only user entries appear on every device
-  return normalize({
+  // Live Firestore is the catalog. Do not merge missing ids back from seed.
+  return liveCatalogFromCloud({
     people: peopleSnap.docs.map((d) => d.data() as Person),
     productions: productionsSnap.docs.map((d) => d.data() as Production),
     credits: creditsSnap.docs.map((d) => d.data() as Credit),
@@ -1083,7 +1053,7 @@ function mergeArchives(local: ArchiveData, remote: ArchiveData): ArchiveData {
     if (!isModerationContribution(c)) contributions.set(c.id, c);
   }
 
-  // Remote from /api/archive is already normalized (full ishim seed).
+  // Remote from /api/archive is the live catalog.
   // Do not re-run normalize() here — it freezes the browser on ~17k people.
   return applyCatalogFixes({
     people: [...people.values()],
@@ -1099,14 +1069,8 @@ function cacheLocally(data: ArchiveData) {
 }
 
 function fallbackArchive(): ArchiveData {
-  if (typeof window !== "undefined") {
-    try {
-      return readLocal();
-    } catch {
-      return structuredClone(getSeedBaseline());
-    }
-  }
-  return structuredClone(getSeedBaseline());
+  if (memoryCache?.data) return memoryCache.data;
+  return emptyArchive();
 }
 
 /**
@@ -1167,7 +1131,7 @@ export async function loadArchive(
   }
 
   // Prefer the catalog already in memory (includes a production just approved).
-  // Falling back to the lean seed must not wipe that copy.
+  // Do not fall back to the lean seed — that would resurrect deleted rows.
   const local = memoryCache?.data ?? fallbackArchive();
   if (!memoryCache) cacheLocally(local);
 
@@ -1175,23 +1139,36 @@ export async function loadArchive(
   if (startSync && typeof window !== "undefined") {
     const token = ++archiveSyncToken;
     firestoreSyncInFlight = true;
-    void (async () => {
+    const sync = (async () => {
       try {
         const remote = isFirebaseConfigured()
           ? ((await fetchCachedArchiveFromApi(force)) ??
             (await withTimeout(
               readFirestoreArchive(),
-              FIRESTORE_LOAD_MS,
+              FIRESTORE_LOAD_MS_LIVE,
               "Firestore load"
             )))
           : await fetchCachedArchiveFromApi(force);
         if (remote) applyRemoteArchive(token, remote, local, opts?.onRemote);
+        return remote;
       } catch (error) {
-        console.warn("Archive sync failed — using local/seed data", error);
+        console.warn("Archive sync failed — using last live catalog", error);
+        return null;
       } finally {
         if (token === archiveSyncToken) firestoreSyncInFlight = false;
       }
     })();
+
+    const needsLiveCatalog = force || local.people.length === 0;
+    if (needsLiveCatalog) {
+      const remote = await sync;
+      if (memoryCache?.data.people.length) return memoryCache.data;
+      if (!remote) {
+        throw new Error("הקטלוג אינו זמין");
+      }
+      return memoryCache?.data ?? remote;
+    }
+    void sync;
   }
 
   return local;
@@ -1204,12 +1181,13 @@ export async function getPerson(id: string): Promise<Person | undefined> {
       try {
         const snap = await getDoc(doc(db, "people", id));
         if (snap.exists()) return snap.data() as Person;
+        return undefined;
       } catch {
         /* fall through */
       }
     }
   }
-  return readLocal().people.find((p) => p.id === id);
+  return memoryCache?.data.people.find((p) => p.id === id);
 }
 
 export async function getProduction(
@@ -1221,12 +1199,13 @@ export async function getProduction(
       try {
         const snap = await getDoc(doc(db, "productions", id));
         if (snap.exists()) return snap.data() as Production;
+        return undefined;
       } catch {
         /* fall through */
       }
     }
   }
-  return readLocal().productions.find((p) => p.id === id);
+  return memoryCache?.data.productions.find((p) => p.id === id);
 }
 
 /** Titles/names saved after the catalog snapshot — search uses this directly. */
@@ -1765,42 +1744,72 @@ export async function savePersonCategoryCredits(
   await saveCreditsForPerson(personId, nextCredits);
 }
 
+async function deleteCreditsWhere(
+  db: NonNullable<ReturnType<typeof getFirebaseDb>>,
+  field: "personId" | "productionId",
+  id: string
+): Promise<void> {
+  const ids = field === "personId" ? [id, `${id}-w2`] : [id];
+  const snaps = await Promise.all(
+    ids.map((value) =>
+      getDocs(query(collection(db, "credits"), where(field, "==", value)))
+    )
+  );
+  const refs = snaps.flatMap((snap) => snap.docs.map((d) => d.ref));
+  for (let i = 0; i < refs.length; i += 400) {
+    const batch = writeBatch(db);
+    for (const ref of refs.slice(i, i + 400)) batch.delete(ref);
+    await batch.commit();
+  }
+}
+
 export async function deletePerson(id: string): Promise<void> {
-  let data =
-    typeof window !== "undefined" ? readLocal() : normalize(cloneSeed());
-  if (memoryCache?.data) data = structuredClone(memoryCache.data);
+  if (isFirebaseConfigured()) {
+    try {
+      await requireCloudAuth();
+      const db = getFirebaseDb();
+      if (!db) throw new Error("Firebase is not available");
+      await withTimeout(deleteDoc(doc(db, "people", id)), CLOUD_SAVE_MS, "delete person");
+      await deleteCreditsWhere(db, "personId", id);
+    } catch (error) {
+      throw new Error(cloudSaveErrorMessage(error));
+    }
+  }
+
+  const data = memoryCache?.data
+    ? structuredClone(memoryCache.data)
+    : emptyArchive();
   data.people = data.people.filter((p) => p.id !== id);
-  data.credits = data.credits.filter((c) => c.personId !== id);
+  data.credits = data.credits.filter(
+    (c) => c.personId !== id && c.personId !== `${id}-w2`
+  );
   data.contributions = (data.contributions || []).filter(
     (c) => !(c.entityType === "person" && c.entityId === id)
   );
   writeLocal(data);
   memoryCache = { data, at: Date.now() };
-
-  if (!isFirebaseConfigured()) return;
-  try {
-    await requireCloudAuth();
-    const db = getFirebaseDb();
-    if (!db) return;
-    await withTimeout(deleteDoc(doc(db, "people", id)), CLOUD_SAVE_MS, "delete person");
-    const creditsSnap = await getDocs(collection(db, "credits"));
-    const toDelete = creditsSnap.docs.filter(
-      (d) => (d.data() as Credit).personId === id
-    );
-    for (let i = 0; i < toDelete.length; i += 400) {
-      const batch = writeBatch(db);
-      for (const d of toDelete.slice(i, i + 400)) batch.delete(d.ref);
-      await batch.commit();
-    }
-  } catch (error) {
-    console.warn("Cloud delete person failed — removed locally", error);
-  }
 }
 
 export async function deleteProduction(id: string): Promise<void> {
-  let data =
-    typeof window !== "undefined" ? readLocal() : normalize(cloneSeed());
-  if (memoryCache?.data) data = structuredClone(memoryCache.data);
+  if (isFirebaseConfigured()) {
+    try {
+      await requireCloudAuth();
+      const db = getFirebaseDb();
+      if (!db) throw new Error("Firebase is not available");
+      await withTimeout(
+        deleteDoc(doc(db, "productions", id)),
+        CLOUD_SAVE_MS,
+        "delete production"
+      );
+      await deleteCreditsWhere(db, "productionId", id);
+    } catch (error) {
+      throw new Error(cloudSaveErrorMessage(error));
+    }
+  }
+
+  const data = memoryCache?.data
+    ? structuredClone(memoryCache.data)
+    : emptyArchive();
   data.productions = data.productions.filter((p) => p.id !== id);
   data.credits = data.credits.filter((c) => c.productionId !== id);
   data.contributions = (data.contributions || []).filter(
@@ -1808,29 +1817,6 @@ export async function deleteProduction(id: string): Promise<void> {
   );
   writeLocal(data);
   memoryCache = { data, at: Date.now() };
-
-  if (!isFirebaseConfigured()) return;
-  try {
-    await requireCloudAuth();
-    const db = getFirebaseDb();
-    if (!db) return;
-    await withTimeout(
-      deleteDoc(doc(db, "productions", id)),
-      CLOUD_SAVE_MS,
-      "delete production"
-    );
-    const creditsSnap = await getDocs(collection(db, "credits"));
-    const toDelete = creditsSnap.docs.filter(
-      (d) => (d.data() as Credit).productionId === id
-    );
-    for (let i = 0; i < toDelete.length; i += 400) {
-      const batch = writeBatch(db);
-      for (const d of toDelete.slice(i, i + 400)) batch.delete(d.ref);
-      await batch.commit();
-    }
-  } catch (error) {
-    console.warn("Cloud delete production failed — removed locally", error);
-  }
 }
 
 /**

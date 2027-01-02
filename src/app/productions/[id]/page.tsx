@@ -13,7 +13,6 @@ import {
   canEditArchive,
   creditsForProduction,
   findById,
-  findSeedProduction,
   getProduction,
   peopleByIds,
 } from "@/lib/data";
@@ -319,17 +318,13 @@ export default function ProductionDetailPage() {
 
   const requestedId = resolveRouteId(params.id);
   const routeId = canonicalProductionId(requestedId);
-  const targetReady = Boolean(
-    (data && findById(data.productions, routeId)) || findSeedProduction(routeId)
-  );
+  const targetReady = Boolean(data && findById(data.productions, routeId));
   useEffect(() => {
     if (!requestedId || requestedId === routeId || !targetReady) return;
     router.replace(`/productions/${encodeURIComponent(routeId)}`);
   }, [requestedId, routeId, targetReady, router]);
 
-  const fromArchive =
-    (data ? findById(data.productions, routeId) : undefined) ??
-    findSeedProduction(routeId);
+  const fromArchive = data ? findById(data.productions, routeId) : undefined;
   const [fromCloud, setFromCloud] = useState<Production | undefined>();
   const [cloudChecked, setCloudChecked] = useState(false);
   const [lookupId, setLookupId] = useState(params.id);

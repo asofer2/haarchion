@@ -3,23 +3,19 @@ import "server-only";
 import { collection, getDocs, limit, query } from "firebase/firestore";
 import { getFirebaseDb, isFirebaseConfigured } from "@/lib/firebase";
 import { getFirebaseAdminDb } from "@/lib/firebase-admin";
-import { mergeCloudOntoFullSeed } from "@/lib/merge-full-seed";
-import { applyCatalogFixes } from "@/lib/seed-approved-cast";
-import { classicFilmography, classicPeople } from "@/lib/classic-filmography";
-import { fullSeedArchive } from "@/lib/seed-full-server";
+import { liveCatalogFromCloud, personFilmographyFromCatalog } from "@/lib/live-catalog";
 import type { ArchiveData, Contribution, Credit, Person, Production } from "@/lib/types";
 
-/** Firestore overlays lean/user docs onto the full ishim-backed seed. */
+/** Live Firestore catalog. Seed is not merged in, so a missing doc stays gone. */
 function hydrateFromFirestore(cloud: ArchiveData): ArchiveData {
-  // fullSeedArchive() is already normalized + patched; avoid a second full pass.
-  return applyCatalogFixes(mergeCloudOntoFullSeed(cloud, fullSeedArchive()));
+  return liveCatalogFromCloud(cloud);
 }
 
 export const ARCHIVE_CACHE_TAG = "archive";
 export const ARCHIVE_REVALIDATE_SECONDS = 3600;
 
-/** Per-collection Firestore read budget; a stuck read must not eat maxDuration. */
-const FIRESTORE_READ_TIMEOUT_MS = 9_000;
+/** Full live catalog reads can exceed the old 9s overlay budget after import. */
+const FIRESTORE_READ_TIMEOUT_MS = 45_000;
 /** After a failed refresh, wait this long before retrying in the background. */
 const REFRESH_RETRY_MS = 60_000;
 
@@ -67,7 +63,9 @@ async function readArchiveViaAdmin(): Promise<ArchiveData | null> {
 
 async function readArchiveViaClientSdk(): Promise<ArchiveData> {
   const db = getFirebaseDb();
-  if (!db) return fullSeedArchive();
+  if (!db) {
+    throw new Error("Firestore is not available");
+  }
 
   const [peopleSnap, productionsSnap, creditsSnap, contributionsSnap] =
     await Promise.all([
@@ -90,12 +88,12 @@ async function readArchiveViaClientSdk(): Promise<ArchiveData> {
 /**
  * Uncached Firestore archive read (Admin SDK preferred, public client SDK
  * fallback). Returns null when Firestore is configured but every read
- * failed or timed out, so callers can keep a stale copy instead of
- * downgrading to the seed.
+ * failed or timed out, so callers can keep a stale live copy.
+ * Does not fall back to the bundled seed.
  */
 async function readFirestoreArchiveOrNull(): Promise<ArchiveData | null> {
   if (!isFirebaseConfigured()) {
-    return fullSeedArchive();
+    return null;
   }
 
   try {
@@ -113,17 +111,21 @@ async function readFirestoreArchiveOrNull(): Promise<ArchiveData | null> {
   }
 }
 
-/** Uncached Firestore archive read, falling back to the full seed. */
-export async function readFirestoreArchiveServer(): Promise<ArchiveData> {
-  return (await readFirestoreArchiveOrNull()) ?? fullSeedArchive();
-}
-
 /**
  * Process memory, not `unstable_cache`: the catalog is ~40MB and the cache
  * rejects entries over 2MB, which made `/api/archive` return 500 and left
  * search with only the small seed (so «כנפי הרעם» was missing).
  */
 let memoryArchive: { at: number; data: ArchiveData } | null = null;
+
+/** Uncached live Firestore archive read. Throws when the catalog cannot be read. */
+export async function readFirestoreArchiveServer(): Promise<ArchiveData> {
+  const data = await readFirestoreArchiveOrNull();
+  if (data) return data;
+  if (memoryArchive) return memoryArchive.data;
+  throw new Error("Live catalog unavailable");
+}
+
 /** Singleflight: at most one full catalog load per process at a time. */
 let archiveLoadPromise: Promise<ArchiveData> | null = null;
 let lastRefreshFailureAt = 0;
@@ -137,17 +139,11 @@ function loadArchive(): Promise<ArchiveData> {
       memoryArchive = { at: Date.now(), data };
       return data;
     }
-    // Firestore failed/timed out: keep serving the stale copy if we have
-    // one; on a cold instance fall back to the seed, but mark it nearly
-    // stale so a background refresh retries soon instead of in an hour.
+    // Firestore failed/timed out: keep serving the stale live copy if we have
+    // one. Do not fall back to the seed — that would resurrect deleted rows.
     lastRefreshFailureAt = Date.now();
     if (memoryArchive) return memoryArchive.data;
-    const seed = fullSeedArchive();
-    memoryArchive = {
-      at: Date.now() - ARCHIVE_REVALIDATE_SECONDS * 1000 + REFRESH_RETRY_MS,
-      data: seed,
-    };
-    return seed;
+    throw new Error("Live catalog unavailable");
   })();
 
   archiveLoadPromise = promise;
@@ -179,20 +175,20 @@ export async function getCachedFirestoreArchive(): Promise<ArchiveData> {
   return loadArchive();
 }
 
-/** One person's classic Ishim roles.
- * Reads that person only, so the page does not wait for the full catalog.
- */
+/** One person's roles from the live catalog. Missing person → null. */
 export async function getPersonFilmography(rawId: string): Promise<{
   person: Person;
   credits: Credit[];
   productions: Production[];
 } | null> {
-  return classicFilmography(rawId);
+  const archive = await getCachedFirestoreArchive();
+  return personFilmographyFromCatalog(archive, rawId);
 }
 
-/** Classic Ishim people for the directory and search, without the full catalog. */
+/** People from the live catalog, without rebuilding from the Ishim seed. */
 export async function getClassicPeople(): Promise<Person[]> {
-  return classicPeople();
+  const archive = await getCachedFirestoreArchive();
+  return archive.people;
 }
 
 /** Lightweight Admin/Firestore warm check for /api/ping cold-start warming. */

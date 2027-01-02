@@ -6,7 +6,7 @@ export const revalidate = 3600;
 export const maxDuration = 60;
 
 /**
- * People from the classic Ishim archive.
+ * People from the live catalog.
  * The browser uses this list for the directory and search, then loads
  * each person's roles from /api/people/[id].
  */
