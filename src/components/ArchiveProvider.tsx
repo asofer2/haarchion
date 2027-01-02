@@ -60,7 +60,10 @@ export function ArchiveProvider({ children }: { children: ReactNode }) {
   dataRef.current = data;
 
   const refresh = useCallback(async (force = false) => {
-    if (force) invalidateArchiveCache();
+    if (force) {
+      invalidateArchiveCache();
+      classicPeopleCache = null;
+    }
     // Don't blank the UI on refresh — only block when we have nothing yet
     const blocking = !dataRef.current;
     if (blocking) setLoading(true);

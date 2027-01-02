@@ -6,8 +6,8 @@ export const revalidate = 3600;
 export const maxDuration = 300;
 
 /**
- * One person's roles from the full Ishim catalog.
- * The browser must not wait for the ~40MB /api/archive download to show them.
+ * One person's roles from the live catalog.
+ * A missing live person returns 404.
  */
 export async function GET(
   _request: NextRequest,

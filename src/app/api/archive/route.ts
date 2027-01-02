@@ -7,6 +7,7 @@ import {
 export const runtime = "nodejs";
 /** Must be a literal for Next segment config analysis. */
 export const revalidate = 3600;
+export const maxDuration = 60;
 
 /**
  * CDN-friendly archive snapshot.

@@ -6,16 +6,14 @@ import { useAuth } from "@/components/AuthProvider";
 import { CreditsEditor } from "@/components/CreditsEditor";
 import { ProductionForm } from "@/components/ProductionForm";
 import { useArchive } from "@/hooks/useArchive";
-import { findById, findSeedProduction } from "@/lib/data";
+import { findById } from "@/lib/data";
 import { formatProductionTitle } from "@/lib/production-title";
 
 export default function EditProductionPage() {
   const params = useParams<{ id: string }>();
   const { user, loading: authLoading } = useAuth();
   const { data, loading, error, refresh } = useArchive();
-  const production =
-    (data ? findById(data.productions, params.id) : undefined) ??
-    findSeedProduction(params.id);
+  const production = data ? findById(data.productions, params.id) : undefined;
 
   if ((!production && (loading || !data)) || authLoading)
     return <p className="notice">טוען…</p>;
